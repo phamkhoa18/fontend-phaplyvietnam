@@ -1,0 +1,115 @@
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__brand">
+      <div class="admin-sidebar__brand-icon">PL</div>
+      <span class="admin-sidebar__brand-text">Pháp Lý VN</span>
+    </div>
+
+    <div class="admin-sidebar__section">
+      <div class="admin-sidebar__section-title">Tổng quan</div>
+      <ul class="admin-sidebar__nav">
+        <li>
+          <a class="admin-sidebar__link" routerLink="home" routerLinkActive="active">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="forms" routerLinkActive="active">
+            <i class="bi bi-file-earmark-text-fill"></i>
+            Quản lý Form
+            <span class="admin-sidebar__badge" *ngIf="unseenCount > 0">{{unseenCount}}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="admin-sidebar__section">
+      <div class="admin-sidebar__section-title">Nội dung</div>
+      <ul class="admin-sidebar__nav">
+        <li>
+          <a class="admin-sidebar__link" routerLink="menu" routerLinkActive="active">
+            <i class="bi bi-list-nested"></i>
+            Menu
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="category" routerLinkActive="active">
+            <i class="bi bi-folder-fill"></i>
+            Danh mục
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="news" routerLinkActive="active">
+            <i class="bi bi-newspaper"></i>
+            Tin tức
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="typesnews" routerLinkActive="active">
+            <i class="bi bi-tags-fill"></i>
+            Loại tin
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="admin-sidebar__section">
+      <div class="admin-sidebar__section-title">Giao diện</div>
+      <ul class="admin-sidebar__nav">
+        <li>
+          <a class="admin-sidebar__link" routerLink="sliders" routerLinkActive="active">
+            <i class="bi bi-images"></i>
+            Slider
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="pdfs" routerLinkActive="active">
+            <i class="bi bi-file-pdf-fill"></i>
+            PDFs
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="partner" routerLinkActive="active">
+            <i class="bi bi-people-fill"></i>
+            Đối tác
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="admin-sidebar__section">
+      <div class="admin-sidebar__section-title">Cài đặt</div>
+      <ul class="admin-sidebar__nav">
+        <li>
+          <a class="admin-sidebar__link" routerLink="settings" routerLinkActive="active">
+            <i class="bi bi-gear-fill"></i>
+            Cài đặt chung
+          </a>
+        </li>
+        <li>
+          <a class="admin-sidebar__link" routerLink="email-config" routerLinkActive="active">
+            <i class="bi bi-envelope-fill"></i>
+            Cấu hình Email
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-header__title">{{pageTitle}}</h1>
+      <div class="admin-header__actions">
+        <div class="admin-header__avatar" (click)="logout()" title="Đăng xuất">
+          <i class="bi bi-box-arrow-right"></i>
+        </div>
+      </div>
+    </header>
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<!-- Dashboard -->
+<div *ngIf="isLoading" class="admin-loading">
+  <div class="admin-spinner"></div>
+  <span class="admin-loading__text">Đang tải dữ liệu...</span>
+</div>
+
+<div *ngIf="!isLoading">
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--primary">
+        <i class="bi bi-file-earmark-text"></i>
+      </div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{stats?.totalForms || 0}}</div>
+        <div class="stat-card__label">Tổng số Form</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--warning">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{stats?.unseenForms || 0}}</div>
+        <div class="stat-card__label">Chưa xử lý</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--success">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{stats?.seenForms || 0}}</div>
+        <div class="stat-card__label">Đã xử lý</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--danger">
+        <i class="bi bi-newspaper"></i>
+      </div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{slbv || 0}}</div>
+        <div class="stat-card__label">Bài viết</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <!-- Recent Forms -->
+    <div class="admin-card">
+      <div class="admin-card__header">
+        <h3 class="admin-card__title">Form mới nhất</h3>
+        <a routerLink="../forms" class="admin-btn admin-btn--outline admin-btn--sm">Xem tất cả</a>
+      </div>
+      <div class="admin-card__body" style="padding: 0;">
+        <table class="admin-table" *ngIf="stats?.recentForms?.length > 0">
+          <thead>
+            <tr>
+              <th>Tên</th>
+              <th>Loại</th>
+              <th>Ngày gửi</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let form of stats?.recentForms">
+              <td>{{form.name || 'Không có tên'}}</td>
+              <td><span class="admin-badge admin-badge--primary">{{getLabel(form.posision)}}</span></td>
+              <td>{{form.date | date:'dd/MM/yyyy HH:mm'}}</td>
+              <td>
+                <span class="admin-badge" [ngClass]="form.seen ? 'admin-badge--success' : 'admin-badge--warning'">
+                  {{form.seen ? 'Đã xử lý' : 'Chưa xử lý'}}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="admin-empty" *ngIf="!stats?.recentForms?.length">
+          <div class="admin-empty__icon"><i class="bi bi-inbox"></i></div>
+          <div class="admin-empty__text">Chưa có form nào</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- By Type Chart -->
+    <div class="admin-card">
+      <div class="admin-card__header">
+        <h3 class="admin-card__title">Thống kê theo loại</h3>
+      </div>
+      <div class="admin-card__body">
+        <div *ngIf="stats?.byType?.length > 0">
+          <div *ngFor="let item of stats?.byType" style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 500; color: var(--admin-text);">{{item.label}}</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--admin-primary);">{{item.count}}</span>
+            </div>
+            <div style="background: var(--admin-border); border-radius: 4px; height: 6px; overflow: hidden;">
+              <div [style.width.%]="getPercentage(item.count)"
+                   style="background: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-light)); height: 100%; border-radius: 4px; transition: width 0.5s ease;">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-empty" *ngIf="!stats?.byType?.length">
+          <div class="admin-empty__text">Không có dữ liệu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

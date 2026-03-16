@@ -1,0 +1,123 @@
+<!-- Form Detail -->
+<div *ngIf="isLoading" class="admin-loading">
+  <div class="admin-spinner"></div>
+  <span class="admin-loading__text">Đang tải chi tiết form...</span>
+</div>
+
+<div *ngIf="!isLoading && form">
+  <!-- Back button -->
+  <div style="margin-bottom: 20px;">
+    <button class="admin-btn admin-btn--outline" (click)="goBack()">
+      <i class="bi bi-arrow-left"></i> Quay lại
+    </button>
+  </div>
+
+  <!-- Info Card -->
+  <div class="admin-card" style="margin-bottom: 20px;">
+    <div class="admin-card__header">
+      <h3 class="admin-card__title">
+        <i class="bi bi-file-earmark-text" style="color: var(--admin-primary); margin-right: 8px;"></i>
+        Thông tin Form
+      </h3>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <span class="admin-badge" [ngClass]="form.seen ? 'admin-badge--success' : 'admin-badge--warning'" style="font-size: 13px; padding: 5px 12px;">
+          {{form.seen ? '✅ Đã xử lý' : '⏳ Chưa xử lý'}}
+        </span>
+        <button class="admin-btn admin-btn--sm"
+                [ngClass]="form.seen ? 'admin-btn--outline' : 'admin-btn--success'"
+                (click)="toggleSeen()">
+          {{form.seen ? 'Đánh dấu chưa xử lý' : 'Đánh dấu đã xử lý'}}
+        </button>
+      </div>
+    </div>
+    <div class="admin-card__body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-item__label">Tên khách hàng</span>
+          <span class="detail-item__value" style="font-size: 16px; font-weight: 600;">{{form.name || '—'}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-item__label">Tiêu đề</span>
+          <span class="detail-item__value">{{form.title || '—'}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-item__label">Loại form</span>
+          <span class="detail-item__value">
+            <span class="admin-badge admin-badge--primary" style="font-size: 13px; padding: 5px 12px;">{{formLabel}}</span>
+          </span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-item__label">Ngày gửi</span>
+          <span class="detail-item__value">{{form.date | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-item__label">ID</span>
+          <span class="detail-item__value" style="font-family: monospace; font-size: 13px; color: var(--admin-text-secondary);">{{form._id}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Attachments -->
+  <div class="admin-card" style="margin-bottom: 20px;" *ngIf="form.attach?.length > 0">
+    <div class="admin-card__header">
+      <h3 class="admin-card__title">
+        <i class="bi bi-paperclip" style="color: var(--admin-primary); margin-right: 8px;"></i>
+        File đính kèm ({{form.attach.length}})
+      </h3>
+    </div>
+    <div class="admin-card__body">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a *ngFor="let file of form.attach" 
+           [href]="apiUrl + '/uploads/' + file" 
+           target="_blank"
+           class="admin-btn admin-btn--outline" style="text-decoration: none;">
+          <i class="bi bi-download"></i> {{file}}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="admin-card">
+    <div class="admin-card__header">
+      <h3 class="admin-card__title">
+        <i class="bi bi-card-text" style="color: var(--admin-primary); margin-right: 8px;"></i>
+        Nội dung Form
+      </h3>
+    </div>
+    <div class="admin-card__body">
+      <div *ngIf="form.content?.length > 0">
+        <div *ngFor="let item of form.content; let i = index" 
+             style="padding: 12px 16px; border-bottom: 1px solid var(--admin-border); display: flex; gap: 12px;">
+          <span style="min-width: 28px; height: 28px; background: var(--admin-primary-bg); color: var(--admin-primary); border-radius: var(--admin-radius); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">
+            {{i + 1}}
+          </span>
+          <div style="flex: 1;">
+            <!-- If content item is object with key-value -->
+            <ng-container *ngIf="isObject(item)">
+              <div *ngFor="let key of getKeys(item)" style="margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--admin-text-secondary);">{{key}}</span>
+                <div style="font-size: 14px; color: var(--admin-text); margin-top: 2px;">{{item[key]}}</div>
+              </div>
+            </ng-container>
+            <!-- If content item is string -->
+            <ng-container *ngIf="!isObject(item)">
+              <span style="font-size: 14px; color: var(--admin-text);">{{item}}</span>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!form.content?.length" class="admin-empty">
+        <div class="admin-empty__icon"><i class="bi bi-card-text"></i></div>
+        <div class="admin-empty__text">Không có nội dung</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!isLoading && !form" class="admin-empty">
+  <div class="admin-empty__icon"><i class="bi bi-exclamation-triangle"></i></div>
+  <div class="admin-empty__text">Không tìm thấy form</div>
+  <button class="admin-btn admin-btn--primary" (click)="goBack()" style="margin-top: 16px;">Quay lại</button>
+</div>
