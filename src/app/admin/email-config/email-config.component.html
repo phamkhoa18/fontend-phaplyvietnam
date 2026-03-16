@@ -1,58 +1,63 @@
 <!-- Email Config -->
-<div class="admin-card" style="max-width: 600px;">
-  <div class="admin-card__header">
-    <h3 class="admin-card__title">
-      <i class="bi bi-envelope-fill" style="color: var(--admin-primary); margin-right: 8px;"></i>
-      Cấu hình Email
-    </h3>
-  </div>
-  <div class="admin-card__body">
-    <div style="margin-bottom: 20px; padding: 14px; background: var(--admin-primary-bg); border-radius: var(--admin-radius); display: flex; gap: 10px; align-items: flex-start;">
-      <i class="bi bi-info-circle-fill" style="color: var(--admin-primary); margin-top: 2px;"></i>
-      <div style="font-size: 13px; color: var(--admin-text);">
-        Cấu hình email được quản lý qua file <code style="background: rgba(25,118,210,0.1); padding: 2px 6px; border-radius: 4px; font-size: 12px;">.env</code> ở phía Backend. 
-        Thay đổi cấu hình yêu cầu khởi động lại server.
-      </div>
+<div class="max-w-xl">
+  <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+    <div class="px-5 py-4 border-b border-gray-200">
+      <h3 class="text-[15px] font-semibold text-gray-800 m-0 flex items-center gap-2">
+        <i class="bi bi-envelope-fill text-blue-600"></i>
+        Cấu hình Email
+      </h3>
     </div>
-
-    <div style="margin-bottom: 20px;">
-      <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--admin-text-secondary); margin-bottom: 6px;">Email gửi (EMAIL_USER)</label>
-      <input class="admin-input" [value]="emailUser" readonly style="background: #F5F7FA; cursor: not-allowed;">
-    </div>
-
-    <div style="margin-bottom: 20px;">
-      <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--admin-text-secondary); margin-bottom: 6px;">Mật khẩu ứng dụng (EMAIL_PASS)</label>
-      <div style="position: relative;">
-        <input class="admin-input" 
-               [type]="showPass ? 'text' : 'password'" 
-               [value]="emailPass" 
-               readonly 
-               style="background: #F5F7FA; cursor: not-allowed; padding-right: 44px;">
-        <button (click)="showPass = !showPass" 
-                style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer; color: var(--admin-text-secondary); font-size: 16px;">
-          <i class="bi" [ngClass]="showPass ? 'bi-eye-slash' : 'bi-eye'"></i>
-        </button>
+    <div class="p-5">
+      <!-- Info banner -->
+      <div class="mb-5 p-3.5 bg-blue-50 rounded-lg flex gap-2.5 items-start">
+        <i class="bi bi-info-circle-fill text-blue-600 mt-0.5 shrink-0"></i>
+        <div class="text-[13px] text-gray-700">
+          Cấu hình email được quản lý qua file <code class="bg-blue-100/60 px-1.5 py-0.5 rounded text-[12px]">.env</code> ở phía Backend. 
+          Thay đổi cấu hình yêu cầu khởi động lại server.
+        </div>
       </div>
-    </div>
 
-    <div style="margin-bottom: 20px;">
-      <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--admin-text-secondary); margin-bottom: 6px;">Trạng thái kết nối</label>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--admin-success); display: inline-block;"></span>
-        <span style="font-size: 14px; color: var(--admin-success); font-weight: 500;">Đã cấu hình</span>
+      <!-- Email User -->
+      <div class="mb-5">
+        <label class="block text-[12px] font-semibold uppercase tracking-wide text-gray-400 mb-1.5">Email gửi (EMAIL_USER)</label>
+        <input class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 bg-gray-50 cursor-not-allowed outline-none"
+               [value]="emailUser" readonly>
       </div>
-    </div>
 
-    <div style="padding: 16px; background: #F5F7FA; border-radius: var(--admin-radius);">
-      <div style="font-size: 13px; font-weight: 600; color: var(--admin-text); margin-bottom: 8px;">
-        📝 Hướng dẫn thay đổi
+      <!-- Email Pass -->
+      <div class="mb-5">
+        <label class="block text-[12px] font-semibold uppercase tracking-wide text-gray-400 mb-1.5">Mật khẩu ứng dụng (EMAIL_PASS)</label>
+        <div class="relative">
+          <input class="w-full px-3.5 py-2.5 pr-11 rounded-lg border border-gray-200 text-sm text-gray-800 bg-gray-50 cursor-not-allowed outline-none"
+                 [type]="showPass ? 'text' : 'password'" 
+                 [value]="emailPass" 
+                 readonly>
+          <button (click)="showPass = !showPass" 
+                  class="absolute right-2 top-1/2 -translate-y-1/2 border-none bg-transparent cursor-pointer text-gray-400 text-base hover:text-gray-600 transition-colors">
+            <i class="bi" [ngClass]="showPass ? 'bi-eye-slash' : 'bi-eye'"></i>
+          </button>
+        </div>
       </div>
-      <ol style="font-size: 13px; color: var(--admin-text-secondary); padding-left: 16px; margin: 0; line-height: 1.8;">
-        <li>Mở file <code style="background: rgba(0,0,0,0.06); padding: 1px 4px; border-radius: 3px;">backend/.env</code></li>
-        <li>Sửa các giá trị <code style="background: rgba(0,0,0,0.06); padding: 1px 4px; border-radius: 3px;">EMAIL_USER</code> và <code style="background: rgba(0,0,0,0.06); padding: 1px 4px; border-radius: 3px;">EMAIL_PASS</code></li>
-        <li>Khởi động lại backend server</li>
-        <li>Email phải bật "Mật khẩu ứng dụng" (App Password) trên Google</li>
-      </ol>
+
+      <!-- Connection status -->
+      <div class="mb-5">
+        <label class="block text-[12px] font-semibold uppercase tracking-wide text-gray-400 mb-1.5">Trạng thái kết nối</label>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+          <span class="text-sm text-green-600 font-medium">Đã cấu hình</span>
+        </div>
+      </div>
+
+      <!-- Instructions -->
+      <div class="p-4 bg-gray-50 rounded-lg">
+        <div class="text-[13px] font-semibold text-gray-800 mb-2">📝 Hướng dẫn thay đổi</div>
+        <ol class="text-[13px] text-gray-500 pl-4 m-0 space-y-1">
+          <li>Mở file <code class="bg-gray-200/60 px-1 py-0.5 rounded text-[12px]">backend/.env</code></li>
+          <li>Sửa các giá trị <code class="bg-gray-200/60 px-1 py-0.5 rounded text-[12px]">EMAIL_USER</code> và <code class="bg-gray-200/60 px-1 py-0.5 rounded text-[12px]">EMAIL_PASS</code></li>
+          <li>Khởi động lại backend server</li>
+          <li>Email phải bật "Mật khẩu ứng dụng" (App Password) trên Google</li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>

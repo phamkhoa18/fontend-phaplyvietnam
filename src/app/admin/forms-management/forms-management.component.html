@@ -1,90 +1,93 @@
 <!-- Forms Management -->
-<div *ngIf="isLoading" class="admin-loading">
-  <div class="admin-spinner"></div>
-  <span class="admin-loading__text">Đang tải danh sách form...</span>
+<div *ngIf="isLoading" class="flex flex-col items-center justify-center py-16 gap-4">
+  <div class="w-9 h-9 border-[3px] border-gray-200 border-t-blue-600 rounded-full animate-spin"></div>
+  <span class="text-sm text-gray-400">Đang tải danh sách form...</span>
 </div>
 
 <div *ngIf="!isLoading">
   <!-- Filter Bar -->
-  <div class="filter-bar">
-    <div class="filter-bar__search">
-      <input class="admin-input"
+  <div class="flex flex-wrap gap-3 items-center mb-5">
+    <div class="flex-1 min-w-[200px]">
+      <input class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 bg-white outline-none focus:border-blue-500 focus:ring-[3px] focus:ring-blue-500/10 transition-all placeholder:text-gray-300"
              type="text"
              placeholder="🔍 Tìm kiếm theo tên, tiêu đề..."
              [(ngModel)]="searchText"
              (input)="onSearch()">
     </div>
-    <select class="admin-select" [(ngModel)]="filterType" (change)="onFilter()">
+    <select class="px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 bg-white outline-none focus:border-blue-500 focus:ring-[3px] focus:ring-blue-500/10 transition-all cursor-pointer"
+            [(ngModel)]="filterType" (change)="onFilter()">
       <option value="">Tất cả loại form</option>
       <option *ngFor="let type of formTypes" [value]="type.code">{{type.label}}</option>
     </select>
-    <select class="admin-select" [(ngModel)]="filterStatus" (change)="onFilter()">
+    <select class="px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 bg-white outline-none focus:border-blue-500 focus:ring-[3px] focus:ring-blue-500/10 transition-all cursor-pointer"
+            [(ngModel)]="filterStatus" (change)="onFilter()">
       <option value="">Tất cả trạng thái</option>
       <option value="false">Chưa xử lý</option>
       <option value="true">Đã xử lý</option>
     </select>
   </div>
 
-  <!-- Stats Summary -->
-  <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
-    <span class="admin-badge admin-badge--primary" style="padding: 6px 14px; font-size: 13px;">
+  <!-- Summary badges -->
+  <div class="flex gap-3 mb-4 flex-wrap">
+    <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-[13px] font-semibold">
       Tổng: {{pagination.total}}
     </span>
-    <span class="admin-badge admin-badge--warning" style="padding: 6px 14px; font-size: 13px;" *ngIf="filterStatus === ''">
+    <span *ngIf="filterStatus === ''" class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-orange-50 text-orange-500 text-[13px] font-semibold">
       Chưa xử lý: {{unseenCount}}
     </span>
   </div>
 
   <!-- Table -->
-  <div class="admin-card">
-    <div class="admin-card__body" style="padding: 0; overflow-x: auto;">
-      <table class="admin-table" *ngIf="forms.length > 0">
+  <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+    <div class="overflow-x-auto" *ngIf="forms.length > 0">
+      <table class="w-full border-collapse">
         <thead>
           <tr>
-            <th style="width: 40px;">#</th>
-            <th>Tên khách hàng</th>
-            <th>Tiêu đề</th>
-            <th>Loại form</th>
-            <th>Ngày gửi</th>
-            <th>Trạng thái</th>
-            <th>File đính kèm</th>
-            <th style="width: 150px;">Thao tác</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left w-10">#</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left">Tên khách hàng</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left">Tiêu đề</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left">Loại form</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left">Ngày gửi</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left">Trạng thái</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left">File</th>
+            <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left w-[150px]">Thao tác</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let form of forms; let i = index">
-            <td style="color: var(--admin-text-secondary);">{{(pagination.page - 1) * pagination.limit + i + 1}}</td>
-            <td>
-              <span style="font-weight: 500;">{{form.name || '—'}}</span>
+          <tr *ngFor="let form of forms; let i = index" class="hover:bg-blue-50/50 transition-colors">
+            <td class="px-4 py-3 border-b border-gray-100 text-sm text-gray-400">{{(pagination.page - 1) * pagination.limit + i + 1}}</td>
+            <td class="px-4 py-3 border-b border-gray-100 text-sm font-medium text-gray-800">{{form.name || '—'}}</td>
+            <td class="px-4 py-3 border-b border-gray-100 text-sm text-gray-700">{{form.title || '—'}}</td>
+            <td class="px-4 py-3 border-b border-gray-100 text-sm">
+              <span class="inline-flex px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-xs font-semibold">{{getLabel(form.posision)}}</span>
             </td>
-            <td>{{form.title || '—'}}</td>
-            <td>
-              <span class="admin-badge admin-badge--primary">{{getLabel(form.posision)}}</span>
-            </td>
-            <td style="white-space: nowrap;">{{form.date | date:'dd/MM/yyyy HH:mm'}}</td>
-            <td>
-              <span class="admin-badge" [ngClass]="form.seen ? 'admin-badge--success' : 'admin-badge--warning'">
+            <td class="px-4 py-3 border-b border-gray-100 text-sm text-gray-700 whitespace-nowrap">{{form.date | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td class="px-4 py-3 border-b border-gray-100 text-sm">
+              <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold"
+                    [ngClass]="form.seen ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-500'">
                 {{form.seen ? 'Đã xử lý' : 'Chưa xử lý'}}
               </span>
             </td>
-            <td>
-              <span *ngIf="form.attach?.length > 0" class="admin-badge admin-badge--primary">
+            <td class="px-4 py-3 border-b border-gray-100 text-sm">
+              <span *ngIf="form.attach?.length > 0" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-xs font-semibold">
                 <i class="bi bi-paperclip"></i> {{form.attach.length}}
               </span>
-              <span *ngIf="!form.attach?.length" style="color: var(--admin-text-secondary);">—</span>
+              <span *ngIf="!form.attach?.length" class="text-gray-300">—</span>
             </td>
-            <td>
-              <div style="display: flex; gap: 6px;">
-                <button class="admin-btn admin-btn--outline admin-btn--sm" (click)="viewDetail(form._id)" title="Xem chi tiết">
+            <td class="px-4 py-3 border-b border-gray-100 text-sm">
+              <div class="flex gap-1.5">
+                <button (click)="viewDetail(form._id)" title="Xem chi tiết"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-500 text-xs font-semibold hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer">
                   <i class="bi bi-eye"></i>
                 </button>
-                <button class="admin-btn admin-btn--sm" 
-                        [ngClass]="form.seen ? 'admin-btn--outline' : 'admin-btn--success'"
-                        (click)="toggleSeen(form)" 
-                        [title]="form.seen ? 'Đánh dấu chưa xử lý' : 'Đánh dấu đã xử lý'">
+                <button (click)="toggleSeen(form)" 
+                        [title]="form.seen ? 'Đánh dấu chưa xử lý' : 'Đánh dấu đã xử lý'"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer"
+                        [ngClass]="form.seen ? 'border-gray-200 bg-white text-gray-500 hover:border-orange-400 hover:text-orange-500' : 'border-green-200 bg-green-500 text-white hover:bg-green-600'">
                   <i class="bi" [ngClass]="form.seen ? 'bi-arrow-counterclockwise' : 'bi-check-lg'"></i>
                 </button>
-                <button class="admin-btn admin-btn--danger admin-btn--sm" (click)="deleteForm(form)" title="Xóa">
+                <button (click)="deleteForm(form)" title="Xóa"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border-none bg-red-500 text-white text-xs font-semibold hover:bg-red-600 transition-colors cursor-pointer">
                   <i class="bi bi-trash3"></i>
                 </button>
               </div>
@@ -92,31 +95,29 @@
           </tr>
         </tbody>
       </table>
+    </div>
 
-      <div class="admin-empty" *ngIf="forms.length === 0">
-        <div class="admin-empty__icon"><i class="bi bi-inbox"></i></div>
-        <div class="admin-empty__text">Không tìm thấy form nào</div>
-      </div>
+    <div *ngIf="forms.length === 0" class="text-center py-16 text-gray-400">
+      <div class="text-5xl mb-3 opacity-40"><i class="bi bi-inbox"></i></div>
+      <div class="text-[15px]">Không tìm thấy form nào</div>
     </div>
   </div>
 
   <!-- Pagination -->
-  <div class="admin-pagination" *ngIf="pagination.totalPages > 1">
-    <button class="admin-pagination__btn" 
-            (click)="goToPage(pagination.page - 1)" 
-            [disabled]="pagination.page <= 1">
+  <div *ngIf="pagination.totalPages > 1" class="flex items-center justify-center gap-1 mt-5">
+    <button (click)="goToPage(pagination.page - 1)" [disabled]="pagination.page <= 1"
+            class="w-9 h-9 rounded-lg border border-gray-200 bg-white text-gray-500 flex items-center justify-center text-sm font-medium cursor-pointer hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
       <i class="bi bi-chevron-left"></i>
     </button>
     <ng-container *ngFor="let p of getPageNumbers()">
-      <button class="admin-pagination__btn" 
-              [ngClass]="{'admin-pagination__btn--active': p === pagination.page}"
-              (click)="goToPage(p)">
+      <button (click)="goToPage(p)"
+              class="w-9 h-9 rounded-lg border flex items-center justify-center text-sm font-medium cursor-pointer transition-colors"
+              [ngClass]="p === pagination.page ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-200 bg-white text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50'">
         {{p}}
       </button>
     </ng-container>
-    <button class="admin-pagination__btn" 
-            (click)="goToPage(pagination.page + 1)" 
-            [disabled]="pagination.page >= pagination.totalPages">
+    <button (click)="goToPage(pagination.page + 1)" [disabled]="pagination.page >= pagination.totalPages"
+            class="w-9 h-9 rounded-lg border border-gray-200 bg-white text-gray-500 flex items-center justify-center text-sm font-medium cursor-pointer hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
       <i class="bi bi-chevron-right"></i>
     </button>
   </div>

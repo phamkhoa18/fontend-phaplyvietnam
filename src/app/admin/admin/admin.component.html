@@ -1,96 +1,113 @@
-<div class="admin-layout">
+<div class="flex min-h-screen bg-gray-50">
   <!-- Sidebar -->
-  <aside class="admin-sidebar">
-    <div class="admin-sidebar__brand">
-      <div class="admin-sidebar__brand-icon">PL</div>
-      <span class="admin-sidebar__brand-text">Pháp Lý VN</span>
+  <aside class="w-[260px] bg-white border-r border-gray-200 fixed top-0 left-0 bottom-0 z-50 overflow-y-auto">
+    
+    <!-- Brand -->
+    <div class="h-[60px] flex items-center px-5 border-b border-gray-200 gap-2.5">
+      <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">PL</div>
+      <span class="font-semibold text-[15px] text-gray-800">Pháp Lý VN</span>
     </div>
 
-    <div class="admin-sidebar__section">
-      <div class="admin-sidebar__section-title">Tổng quan</div>
-      <ul class="admin-sidebar__nav">
+    <!-- Section: Tổng quan -->
+    <div class="pt-4 pb-2 px-3">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-3 mb-1.5">Tổng quan</div>
+      <ul class="list-none p-0 m-0">
         <li>
-          <a class="admin-sidebar__link" routerLink="home" routerLinkActive="active">
-            <i class="bi bi-grid-1x2-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="home" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-grid-1x2-fill text-lg w-5 text-center"></i>
             Dashboard
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="forms" routerLinkActive="active">
-            <i class="bi bi-file-earmark-text-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="forms" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-file-earmark-text-fill text-lg w-5 text-center"></i>
             Quản lý Form
-            <span class="admin-sidebar__badge" *ngIf="unseenCount > 0">{{unseenCount}}</span>
+            <span *ngIf="unseenCount > 0" class="ml-auto bg-red-500 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full min-w-[20px] text-center">{{unseenCount}}</span>
           </a>
         </li>
       </ul>
     </div>
 
-    <div class="admin-sidebar__section">
-      <div class="admin-sidebar__section-title">Nội dung</div>
-      <ul class="admin-sidebar__nav">
+    <!-- Section: Nội dung -->
+    <div class="pt-4 pb-2 px-3">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-3 mb-1.5">Nội dung</div>
+      <ul class="list-none p-0 m-0">
         <li>
-          <a class="admin-sidebar__link" routerLink="menu" routerLinkActive="active">
-            <i class="bi bi-list-nested"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="menu" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-list-nested text-lg w-5 text-center"></i>
             Menu
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="category" routerLinkActive="active">
-            <i class="bi bi-folder-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="category" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-folder-fill text-lg w-5 text-center"></i>
             Danh mục
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="news" routerLinkActive="active">
-            <i class="bi bi-newspaper"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="news" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-newspaper text-lg w-5 text-center"></i>
             Tin tức
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="typesnews" routerLinkActive="active">
-            <i class="bi bi-tags-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="typesnews" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-tags-fill text-lg w-5 text-center"></i>
             Loại tin
           </a>
         </li>
       </ul>
     </div>
 
-    <div class="admin-sidebar__section">
-      <div class="admin-sidebar__section-title">Giao diện</div>
-      <ul class="admin-sidebar__nav">
+    <!-- Section: Giao diện -->
+    <div class="pt-4 pb-2 px-3">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-3 mb-1.5">Giao diện</div>
+      <ul class="list-none p-0 m-0">
         <li>
-          <a class="admin-sidebar__link" routerLink="sliders" routerLinkActive="active">
-            <i class="bi bi-images"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="sliders" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-images text-lg w-5 text-center"></i>
             Slider
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="pdfs" routerLinkActive="active">
-            <i class="bi bi-file-pdf-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="pdfs" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-file-pdf-fill text-lg w-5 text-center"></i>
             PDFs
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="partner" routerLinkActive="active">
-            <i class="bi bi-people-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="partner" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-people-fill text-lg w-5 text-center"></i>
             Đối tác
           </a>
         </li>
       </ul>
     </div>
 
-    <div class="admin-sidebar__section">
-      <div class="admin-sidebar__section-title">Cài đặt</div>
-      <ul class="admin-sidebar__nav">
+    <!-- Section: Cài đặt -->
+    <div class="pt-4 pb-2 px-3">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-3 mb-1.5">Cài đặt</div>
+      <ul class="list-none p-0 m-0">
         <li>
-          <a class="admin-sidebar__link" routerLink="settings" routerLinkActive="active">
-            <i class="bi bi-gear-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="settings" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-gear-fill text-lg w-5 text-center"></i>
             Cài đặt chung
           </a>
         </li>
         <li>
-          <a class="admin-sidebar__link" routerLink="email-config" routerLinkActive="active">
-            <i class="bi bi-envelope-fill"></i>
+          <a class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-gray-500 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer no-underline"
+             routerLink="email-config" routerLinkActive="!bg-blue-50 !text-blue-600 !font-semibold">
+            <i class="bi bi-envelope-fill text-lg w-5 text-center"></i>
             Cấu hình Email
           </a>
         </li>
@@ -98,17 +115,20 @@
     </div>
   </aside>
 
-  <!-- Main -->
-  <div class="admin-main">
-    <header class="admin-header">
-      <h1 class="admin-header__title">{{pageTitle}}</h1>
-      <div class="admin-header__actions">
-        <div class="admin-header__avatar" (click)="logout()" title="Đăng xuất">
-          <i class="bi bi-box-arrow-right"></i>
-        </div>
+  <!-- Main Content -->
+  <div class="ml-[260px] flex-1 min-h-screen">
+    <!-- Header -->
+    <header class="h-[60px] bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-40">
+      <h1 class="text-lg font-semibold text-gray-800 m-0">{{pageTitle}}</h1>
+      <div class="flex items-center gap-3">
+        <button (click)="logout()" title="Đăng xuất"
+                class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white cursor-pointer border-none hover:opacity-90 transition-opacity">
+          <i class="bi bi-box-arrow-right text-sm"></i>
+        </button>
       </div>
     </header>
-    <div class="admin-content">
+    <!-- Content -->
+    <div class="p-6">
       <router-outlet></router-outlet>
     </div>
   </div>

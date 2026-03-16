@@ -1,112 +1,117 @@
 <!-- Dashboard -->
-<div *ngIf="isLoading" class="admin-loading">
-  <div class="admin-spinner"></div>
-  <span class="admin-loading__text">Đang tải dữ liệu...</span>
+<div *ngIf="isLoading" class="flex flex-col items-center justify-center py-16 gap-4">
+  <div class="w-9 h-9 border-[3px] border-gray-200 border-t-blue-600 rounded-full animate-spin"></div>
+  <span class="text-sm text-gray-400">Đang tải dữ liệu...</span>
 </div>
 
 <div *ngIf="!isLoading">
   <!-- Stats Cards -->
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-card__icon stat-card__icon--primary">
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <!-- Tổng form -->
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 flex items-start gap-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-[22px] shrink-0">
         <i class="bi bi-file-earmark-text"></i>
       </div>
-      <div class="stat-card__info">
-        <div class="stat-card__value">{{stats?.totalForms || 0}}</div>
-        <div class="stat-card__label">Tổng số Form</div>
+      <div>
+        <div class="text-[28px] font-bold text-gray-800 leading-none mb-1">{{stats?.totalForms || 0}}</div>
+        <div class="text-[13px] text-gray-500 font-medium">Tổng số Form</div>
       </div>
     </div>
-
-    <div class="stat-card">
-      <div class="stat-card__icon stat-card__icon--warning">
+    <!-- Chưa xử lý -->
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 flex items-start gap-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="w-12 h-12 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center text-[22px] shrink-0">
         <i class="bi bi-clock-history"></i>
       </div>
-      <div class="stat-card__info">
-        <div class="stat-card__value">{{stats?.unseenForms || 0}}</div>
-        <div class="stat-card__label">Chưa xử lý</div>
+      <div>
+        <div class="text-[28px] font-bold text-gray-800 leading-none mb-1">{{stats?.unseenForms || 0}}</div>
+        <div class="text-[13px] text-gray-500 font-medium">Chưa xử lý</div>
       </div>
     </div>
-
-    <div class="stat-card">
-      <div class="stat-card__icon stat-card__icon--success">
+    <!-- Đã xử lý -->
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 flex items-start gap-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="w-12 h-12 rounded-lg bg-green-50 text-green-600 flex items-center justify-center text-[22px] shrink-0">
         <i class="bi bi-check-circle"></i>
       </div>
-      <div class="stat-card__info">
-        <div class="stat-card__value">{{stats?.seenForms || 0}}</div>
-        <div class="stat-card__label">Đã xử lý</div>
+      <div>
+        <div class="text-[28px] font-bold text-gray-800 leading-none mb-1">{{stats?.seenForms || 0}}</div>
+        <div class="text-[13px] text-gray-500 font-medium">Đã xử lý</div>
       </div>
     </div>
-
-    <div class="stat-card">
-      <div class="stat-card__icon stat-card__icon--danger">
+    <!-- Bài viết -->
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 flex items-start gap-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="w-12 h-12 rounded-lg bg-red-50 text-red-500 flex items-center justify-center text-[22px] shrink-0">
         <i class="bi bi-newspaper"></i>
       </div>
-      <div class="stat-card__info">
-        <div class="stat-card__value">{{slbv || 0}}</div>
-        <div class="stat-card__label">Bài viết</div>
+      <div>
+        <div class="text-[28px] font-bold text-gray-800 leading-none mb-1">{{slbv || 0}}</div>
+        <div class="text-[13px] text-gray-500 font-medium">Bài viết</div>
       </div>
     </div>
   </div>
 
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+  <!-- Two columns: Recent Forms + Stats by Type -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    
     <!-- Recent Forms -->
-    <div class="admin-card">
-      <div class="admin-card__header">
-        <h3 class="admin-card__title">Form mới nhất</h3>
-        <a routerLink="../forms" class="admin-btn admin-btn--outline admin-btn--sm">Xem tất cả</a>
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+        <h3 class="text-[15px] font-semibold text-gray-800 m-0">Form mới nhất</h3>
+        <a routerLink="../forms" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-500 text-xs font-semibold hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-colors no-underline">
+          Xem tất cả
+        </a>
       </div>
-      <div class="admin-card__body" style="padding: 0;">
-        <table class="admin-table" *ngIf="stats?.recentForms?.length > 0">
+      <div *ngIf="stats?.recentForms?.length > 0" class="overflow-x-auto">
+        <table class="w-full border-collapse">
           <thead>
             <tr>
-              <th>Tên</th>
-              <th>Loại</th>
-              <th>Ngày gửi</th>
-              <th>Trạng thái</th>
+              <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left whitespace-nowrap">Tên</th>
+              <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left whitespace-nowrap">Loại</th>
+              <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left whitespace-nowrap">Ngày gửi</th>
+              <th class="text-[12px] font-semibold uppercase tracking-wide text-gray-400 px-4 py-3 border-b-2 border-gray-200 text-left whitespace-nowrap">Trạng thái</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let form of stats?.recentForms">
-              <td>{{form.name || 'Không có tên'}}</td>
-              <td><span class="admin-badge admin-badge--primary">{{getLabel(form.posision)}}</span></td>
-              <td>{{form.date | date:'dd/MM/yyyy HH:mm'}}</td>
-              <td>
-                <span class="admin-badge" [ngClass]="form.seen ? 'admin-badge--success' : 'admin-badge--warning'">
+            <tr *ngFor="let form of stats?.recentForms" class="hover:bg-blue-50 transition-colors">
+              <td class="px-4 py-3 border-b border-gray-100 text-sm text-gray-800">{{form.name || 'Không có tên'}}</td>
+              <td class="px-4 py-3 border-b border-gray-100 text-sm">
+                <span class="inline-flex px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-xs font-semibold">{{getLabel(form.posision)}}</span>
+              </td>
+              <td class="px-4 py-3 border-b border-gray-100 text-sm text-gray-800 whitespace-nowrap">{{form.date | date:'dd/MM/yyyy HH:mm'}}</td>
+              <td class="px-4 py-3 border-b border-gray-100 text-sm">
+                <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold"
+                      [ngClass]="form.seen ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-500'">
                   {{form.seen ? 'Đã xử lý' : 'Chưa xử lý'}}
                 </span>
               </td>
             </tr>
           </tbody>
         </table>
-        <div class="admin-empty" *ngIf="!stats?.recentForms?.length">
-          <div class="admin-empty__icon"><i class="bi bi-inbox"></i></div>
-          <div class="admin-empty__text">Chưa có form nào</div>
-        </div>
+      </div>
+      <div *ngIf="!stats?.recentForms?.length" class="text-center py-16 text-gray-400">
+        <div class="text-5xl mb-3 opacity-40"><i class="bi bi-inbox"></i></div>
+        <div class="text-[15px]">Chưa có form nào</div>
       </div>
     </div>
 
-    <!-- By Type Chart -->
-    <div class="admin-card">
-      <div class="admin-card__header">
-        <h3 class="admin-card__title">Thống kê theo loại</h3>
+    <!-- By Type -->
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+      <div class="px-5 py-4 border-b border-gray-200">
+        <h3 class="text-[15px] font-semibold text-gray-800 m-0">Thống kê theo loại</h3>
       </div>
-      <div class="admin-card__body">
-        <div *ngIf="stats?.byType?.length > 0">
-          <div *ngFor="let item of stats?.byType" style="margin-bottom: 12px;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="font-size: 13px; font-weight: 500; color: var(--admin-text);">{{item.label}}</span>
-              <span style="font-size: 13px; font-weight: 600; color: var(--admin-primary);">{{item.count}}</span>
-            </div>
-            <div style="background: var(--admin-border); border-radius: 4px; height: 6px; overflow: hidden;">
-              <div [style.width.%]="getPercentage(item.count)"
-                   style="background: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-light)); height: 100%; border-radius: 4px; transition: width 0.5s ease;">
-              </div>
-            </div>
+      <div class="p-5" *ngIf="stats?.byType?.length > 0">
+        <div *ngFor="let item of stats?.byType" class="mb-3">
+          <div class="flex justify-between mb-1">
+            <span class="text-[13px] font-medium text-gray-700">{{item.label}}</span>
+            <span class="text-[13px] font-semibold text-blue-600">{{item.count}}</span>
+          </div>
+          <div class="bg-gray-200 rounded h-1.5 overflow-hidden">
+            <div [style.width.%]="getPercentage(item.count)"
+                 class="bg-gradient-to-r from-blue-600 to-blue-400 h-full rounded transition-all duration-500"></div>
           </div>
         </div>
-        <div class="admin-empty" *ngIf="!stats?.byType?.length">
-          <div class="admin-empty__text">Không có dữ liệu</div>
-        </div>
+      </div>
+      <div *ngIf="!stats?.byType?.length" class="text-center py-16 text-gray-400">
+        <div class="text-[15px]">Không có dữ liệu</div>
       </div>
     </div>
   </div>
