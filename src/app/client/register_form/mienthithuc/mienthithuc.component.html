@@ -1,366 +1,385 @@
-<!-- <app-loading *ngIf="isLoading"></app-loading> -->
-
-
-<section class="news_detail">
-  <div class="top_news" [ngStyle]="{ 'background-image': 'url(' + api.URL + '/uploads/' + 'contact.webp' + ')' }" >
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-              <div class="content_news_detail">
-                    <h1 class="content_news_detail_title">
-                      Thông tin tờ khai đăng kí miễn thị thực
-                    </h1>
-                  </div>
+<section class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <form [formGroup]="hochieu" (ngSubmit)="submit()">
+      <div class="bg-white rounded-xl shadow-sm">
+        <!-- Title Header -->
+        <div class="relative bg-gradient-to-br from-teal-600 via-teal-700 to-teal-800 rounded-t-xl">
+          <div class="px-6 py-8 sm:px-10 sm:py-10">
+            <div class="mx-auto max-w-3xl text-center">
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight uppercase">
+                Tờ khai đăng kí miễn thị thực
+              </h1>
+              <p class="mt-2 text-xs sm:text-sm text-teal-50/90 font-normal italic">
+                Visa Exemption Application Form
+              </p>
             </div>
+          </div>
         </div>
-    </div>
-  </div>
 
+        <!-- Content Body -->
+        <div class="p-6 md:p-8">
+          
+          <!-- Section 1 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">1</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                Thông tin cá nhân
+                <span class="block text-sm italic font-normal mt-1">Personal Information</span>
+              </h2>
+            </div>
+          </div>
 
-  <div class="content_news" >
-    <div class="container">
-      <h2 class="content_news_detail_title" style="color:black !important; padding-bottom: 25px !important; font-size: 2rem !important; " >
-        Tờ khai đăng kí miễn thị thực
-      </h2>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12">
+              <label class="block text-sm font-semibold text-gray-800 mb-1 border-b border-gray-100 pb-2">
+                1. Họ và tên trong hộ chiếu/giấy tờ thường trú do nước ngoài cấp <br/>
+                <span class="font-normal text-gray-500 italic">Full name, as it appears in your Passport/Permanent Residence Document issued by foreign country</span>
+              </label>
+            </div>
+            
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Tên (First Name) <span class="text-red-600 font-bold">*</span></label>
+              <input type="text" formControlName="firstname_foreign" placeholder="Nhập Tên"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('firstname_foreign')?.invalid && hochieu.get('firstname_foreign')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('firstname_foreign')?.invalid && hochieu.get('firstname_foreign')?.touched">Tên không được để trống</span>
+            </div>
 
-      <div class="row row_content_news">
-          <!-- HỌ VÀ TÊN -->
-          <form  [formGroup]="hochieu" (ngSubmit)="submit()" >
-              <div class="row form">
-                    <!-- Ho va ten -->
-                    <label class="form-label label-title">1. Họ và tên trong hộ chiếu/giấy tờ thường trú do nước ngoài cấp
-                      Full name, as it appears in your Passport/Permanent Residence Document issued by foreign country</label>
-                <div class="col-md-6">
-                    <div class="mb-3">
-                      <label for="" class="form-label label-title">Tên (First Name)<span class="request"> *</span> </label>
-                      <input type="text"  formControlName="firstname_foreign"
-                        class="form-control" name="" id="" aria-describedby="helpId" placeholder="Nhập Tên">
-                        <small class="text-danger" *ngIf="hochieu.get('firstname_foreign')?.invalid && hochieu.get('firstname_foreign')?.touched">
-                          Tên không được để trống
-                        </small>
-                    </div>
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Họ (LastName)</label>
+              <input type="text" formControlName="lastname_foreign" placeholder="Nhập Họ"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-12 mt-2">
+              <label class="block text-sm font-semibold text-gray-800 mb-1 border-b border-gray-100 pb-2">
+                Họ và tên sẽ được in trong Giấy miễn thị thực. Đề nghị kiểm tra khớp tên trong Hộ chiếu / giấy thường trú: <br/>
+                <span class="font-normal text-gray-500 italic">Full name will be printed in Visa Exemption. Please verify if this matches your full name in your Passport / Permanent Residence Document</span>
+              </label>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Tên (First Name)</label>
+              <input type="text" formControlName="firstname_vn" placeholder="Nhập Tên"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Họ (LastName)</label>
+              <input type="text" formControlName="lastname_vn" placeholder="Nhập Họ"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">2. Giới tính <span class="text-red-600 font-bold">*</span></label>
+              <div class="flex flex-wrap gap-4 mt-2">
+                <div class="flex items-center gap-2">
+                  <input type="radio" formControlName="gender" value="Nam" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">Nam</span>
                 </div>
-                <div class="col-md-6">
-                  <div class="mb-3">
-                    <label for="" class="form-label label-title">Họ (LastName) </label>
-                    <input type="text"  formControlName="lastname_foreign"
-                      class="form-control" name="" id="" aria-describedby="helpId"  placeholder="Nhập Họ">
-                  </div>
-              </div>
-               <!-- Ho va ten -->
-               <label class="form-label label-title">Họ và tên sẽ được in trong Giấy miễn thị thực. Đề nghị kiểm tra khớp tên trong Hộ chiếu / giấy thường trú:
-                Full name will be printed in Visa Exemption. Please verify if this matches your full name in your Passport / Permanent Residence Document</label>
-          <div class="col-md-6">
-              <div class="mb-3">
-                <label for="" class="form-label label-title">Tên (First Name)</label>
-                <input type="text"  formControlName="firstname_vn"
-                  class="form-control" name="" id="" aria-describedby="helpId" placeholder="Nhập Tên">
-              </div>
-          </div>
-          <div class="col-md-6">
-            <div class="mb-3">
-              <label for="" class="form-label label-title">Họ (LastName) </label>
-              <input type="text"  formControlName="lastname_vn"
-                class="form-control" name="" id="" aria-describedby="helpId"  placeholder="Nhập Họ">
-            </div>
-        </div>
-              <div class="col-md-3">
-                <label for="" class="form-label label-title">2. Giới tính<span class="request"> *</span> </label>
-               <div class="form-check">
-                 <input class="form-check-input" type="radio"  formControlName="gender" value="Nam" id="" checked>
-                 <label class="form-check-label" for="nam">
-                   Nam
-                 </label>
-               </div>
-               <div class="form-check">
-                 <input class="form-check-input" type="radio" formControlName="gender" value="Nữ" id="">
-                 <label class="form-check-label" for="nu">
-                   Nữ
-                 </label>
-               </div>
-            </div>
-            <!-- end -->
-
-            <!-- Ngày tháng năm -->
-                <div class="col-md-3">
-                  <div class="mb-3">
-                    <label for="" class="form-label label-title">3. Sinh ngày / Date of birth<span class="request"> *</span> </label>
-                    <input type="date"
-                      class="form-control"  formControlName="date" aria-describedby="helpId" placeholder="Nhập ngày">
-                      <small class="text-danger" *ngIf="hochieu.get('date')?.invalid && hochieu.get('date')?.touched">
-                        Ngày sinh không được để trống
-                      </small>
-                  </div>
-              </div>
-          <div class="col-md-6">
-            <div class="mb-3">
-              <label for="" class="form-label label-title">4. Nơi sinh / Place of birth<span class="request"> *</span> </label>
-              <input type="text"
-                class="form-control"formControlName="date_address" aria-describedby="helpId" placeholder="Nhập nơi sinh">
-                <small class="text-danger" *ngIf="hochieu.get('date_address')?.invalid && hochieu.get('date_address')?.touched">
-                  Địa chỉ nơi sinh không được để trống
-                </small>
-            </div>
-        </div>
-            <!-- end -->
-
-
-
-            <!-- 4. Số ĐDCN/CMND (nếu có) -->
-              <div class="col-md-6">
-                <div class="mb-3">
-                  <label for="" class="form-label label-title">5. Quốc tịch gốc / Place of Birth<span class="request"> *</span> </label>
-                  <select  class="form-control"  formControlName="national_original" name="" id="">
-                      <option value="" disabled>Vui lòng chọn quốc gia - Vùng lãnh thổ</option>
-                      <option [value]="item.name" *ngFor="let item of listnation" >{{item.name}}</option>
-                  </select>
-                  <small class="text-danger" *ngIf="hochieu.get('national_original')?.invalid && hochieu.get('national_original')?.touched">
-                    Vui lòng chọn
-                   </small>
+                <div class="flex items-center gap-2">
+                  <input type="radio" formControlName="gender" value="Nữ" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">Nữ</span>
                 </div>
-            </div>
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="" class="form-label label-title">6. Quốc tịch hiện nay / Current Citizenship<span class="request"> *</span> </label>
-                <select  class="form-control"  formControlName="national_now" name="" id="">
-                    <option value="" disabled>Vui lòng chọn quốc gia - Vùng lãnh thổ</option>
-                    <option [value]="item.name" *ngFor="let item of listnation" >{{item.name}}</option>
-                </select>
-                <small class="text-danger" *ngIf="hochieu.get('national_now')?.invalid && hochieu.get('national_now')?.touched">
-                  Vui lòng chọn
-                 </small>
               </div>
-          </div>
-            <!-- end -->
-
-            <div class="col-md-12">
-              <label for=""  class="form-label label-title">7. Hộ chiếu/giấy tờ có giá trị đi lại quốc tế số
-                Passport / Permanent Residence Document issued by foreign country</label>
-            <div class="mb-3">
-              <label for="" class="form-label label-title">Số / No<span class="request"> *</span></label>
-              <input type="text"
-                class="form-control" formControlName="passport" name="" id="" aria-describedby="helpId" placeholder="Nhập Hộ chiếu số">
-                <small class="text-danger" *ngIf="hochieu.get('passport')?.invalid && hochieu.get('passport')?.touched">
-                 Hộ chiếu không được để trống
-                </small>
             </div>
-        </div>
-        <!-- end -->
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="" class="form-label label-title">Giá trị đến / Date of Expiring (dd/MM/yyyy)</label>
-            <input type="date"
-              class="form-control" formControlName="day_passport" name="" id="" aria-describedby="helpId" placeholder="">
-          </div>
-      </div>
-      <div class="col-md-6">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Cơ quan cấp / Issuing Authority</label>
-          <input type="text"
-            class="form-control" formControlName="address_passport" name="" id="" aria-describedby="helpId" placeholder="Cơ quan cấp ">
-        </div>
-    </div>
-     <!-- 10. Nghề nghiệp -->
-     <div class="col-md-12">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">8. Nghề nghiệp / Occupation<span class="request"> *</span></label>
-        <input type="text"
-          class="form-control" formControlName="job" name="" id="" aria-describedby="helpId" placeholder="Nhập Nghề nghiệp">
-          <small class="text-danger" *ngIf="hochieu.get('job')?.invalid && hochieu.get('job')?.touched">
-            Nghề nghiệp không được để trống
-           </small>
-      </div>
-  </div>
-    <div class="col-md-12">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">9. Địa chỉ cư trú, nơi làm việc hiện nay ở nước ngoài / Current residential, business address abroad<span class="request"> *</span></label>
-        <input type="text"
-          class="form-control" formControlName="address_foreign" name="" id="" aria-describedby="helpId" placeholder="Nhập Địa chỉ">
-          <small class="text-danger" *ngIf="hochieu.get('address_foreign')?.invalid && hochieu.get('address_foreign')?.touched">
-            Địa chỉ không được để trống
-          </small>
-      </div>
-  </div>
 
-          <!-- end -->
-          <!-- end -->
-
-           <!-- 7. Số điện thoại -->
-           <div class="col-md-12">
-            <div class="mb-3">
-              <label for="" class="form-label label-title">Điện thoại <span class="request"> *</span> </label>
-              <input type="number"
-                class="form-control" name="" formControlName="phone" id="" aria-describedby="helpId" placeholder="Nhập Số điện thoại">
-                <small class="text-danger" *ngIf="hochieu.get('phone')?.invalid && hochieu.get('phone')?.touched">
-                 Số điện thoại không được để trống
-                 </small>
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">3. Sinh ngày / Date of birth <span class="text-red-600 font-bold">*</span></label>
+              <input type="date" formControlName="date"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('date')?.invalid && hochieu.get('date')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('date')?.invalid && hochieu.get('date')?.touched">Ngày sinh không được để trống</span>
             </div>
-        </div>
-        <!-- end -->
 
-        <!-- 8. Địa chỉ cư trú tại nước ngoài* -->
-        <div class="col-md-12">
-          <div class="mb-3">
-            <label for="" class="form-label label-title">10. Địa chỉ cư trú ở Việt Nam trước khi xuất cảnh định cư ở nước ngoài (nếu có) / Previous residential address in Viet Nam before residing abroad (if any)</label>
-            <input type="text"
-              class="form-control" name="" formControlName="address_before_foreign" id="" aria-describedby="helpId" placeholder="Nhập Địa chỉ cư trú tại nước ngoài">
-              <small class="text-danger" *ngIf="hochieu.get('address_before_foreign')?.invalid && hochieu.get('address_before_foreign')?.touched">
-                Địa chỉ cư trú được để trống
-                </small>
-          </div>
-      </div>
-      <!-- end -->
-
-        <!-- 9. Địa chỉ thường trú ở trong nước trước khi xuất cảnh* -->
-        <div class="col-md-12">
-          <div class="mb-3">
-            <label for="" class="form-label label-title">11. Địa chỉ liên hệ tại Việt Nam / Contact address in Viet Nam<span class="request"> *</span> </label>
-            <input type="text"
-              class="form-control" formControlName="address_vn" name="" id="" aria-describedby="helpId" placeholder="Nhập Địa chỉ thường trú ở trong nước trước khi xuất cảnh">
-              <small class="text-danger" *ngIf="hochieu.get('address_vn')?.invalid && hochieu.get('address_vn')?.touched">
-                Địa chỉ trong nước không được để trống
-                </small>
-          </div>
-      </div>
-      <!-- end -->
-      <label for=""  class="form-label label-title">12. Trẻ em (dưới 14 tuổi) đi cùng hộ chiếu / giấy tờ thường trú
-        Accompanying Children (under 14 years old) included in the applicant's Passport/Permanent Residence Document travelling with</label>
-        <div class="col-md-4">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Họ tên - Fullname</label>
-          <input type="text"
-            class="form-control" formControlName="name_children_go_small_14" name="" id="" aria-describedby="helpId" placeholder="Nhập Họ và tên trẻ">
-        </div>
-      </div>
-      <div class="col-md-4">
-        <label for="" class="form-label label-title">Giới tính</label>
-       <div class="form-check">
-         <input class="form-check-input" type="radio"  formControlName="gender_children_go_small_14" value="Nam" id="" >
-         <label class="form-check-label" for="nam">
-           Nam
-         </label>
-       </div>
-       <div class="form-check">
-         <input class="form-check-input" type="radio" formControlName="gender_children_go_small_14" value="Nữ" id="">
-         <label class="form-check-label" for="nu">
-           Nữ
-         </label>
-       </div>
-    </div>
-      <div class="col-md-4">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Ngày sinh - Date of birth</label>
-          <input type="date"
-            class="form-control"formControlName="date_children_go_small_14" aria-describedby="helpId">
-        </div>
-    </div>
-
-       <!-- 10. Nghề nghiệp -->
-       <label for=""  class="form-label label-title">13. Giấy tờ chứng minh thuộc diện cấp giấy MTT
-        Supporting documents to prove the eligibility for a Visa Exemption Certificate
-        Đối với người VN định cư ở nước ngoài / For the Vietnamese residing abroad
-        </label>
-        <div class="col-md-12">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Đối với người VN định cư ở nước ngoài / For the Vietnamese residing abroad
-          </label>
-          <div class="list-group" >
-            <label class="list-group-item" *ngFor="let item of listcheckbox_MTT; let i = index">
-              <input class="form-check-input me-1" formArrayName="checkmtt" [value]="item.title"  (change)="onCheckboxChange($event, 'checkmtt')" type="checkbox">
-              {{item.title}}
-            </label>
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">4. Nơi sinh / Place of birth <span class="text-red-600 font-bold">*</span></label>
+              <input type="text" formControlName="date_address" placeholder="Nhập nơi sinh"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('date_address')?.invalid && hochieu.get('date_address')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('date_address')?.invalid && hochieu.get('date_address')?.touched">Địa chỉ nơi sinh không được để trống</span>
             </div>
-        </div>
-      </div>
-      <label for=""  class="form-label label-title">Đối với người nước ngoài là vợ, chồng, con của người Việt Nam định cư ở nước ngoài hoặc công dân Việt Nam / For foreigners who are spouses, children of Vietnamese overseas or Vietnamese citizens</label>
-        <div class="col-md-12">
-        <div class="mb-3">
-          <div class="list-group" >
-            <label class="list-group-item" *ngFor="let item of listcheckbox_nc_ngoai; let i = index">
-              <input class="form-check-input me-1" formArrayName="check_people_foreign" [value]="item.title" (change)="onCheckboxChange($event, 'check_people_foreign')" type="checkbox">
-              {{item.title}}
-            </label>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">5. Quốc tịch gốc / Place of Birth <span class="text-red-600 font-bold">*</span></label>
+              <select formControlName="national_original"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('national_original')?.invalid && hochieu.get('national_original')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                <option value="" disabled>Vui lòng chọn quốc gia - Vùng lãnh thổ</option>
+                <option [value]="item.name" *ngFor="let item of listnation">{{item.name}}</option>
+              </select>
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('national_original')?.invalid && hochieu.get('national_original')?.touched">Vui lòng chọn quốc gia</span>
             </div>
-        </div>
-      </div>
 
-      <label for=""  class="form-label label-title">Đối với trường hợp yêu cầu cấp lại Giấy MTT đã được cấp trước đây
-        For cases of reissuance of visa exemption certificate</label>
-        <div class="col-md-6">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Số GMTT / Serie</label>
-          <input type="number"
-            class="form-control" formControlName="Gmtt" name="" id="" aria-describedby="helpId" placeholder="Nhập Số GMTT / Serie">
-        </div>
-      </div>
-      <!-- end -->
-      <!-- 11. Tên và địa chỉ cơ quan (nếu có) -->
-      <div class="col-md-6">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Ngày cấp / Date of issue</label>
-          <input type="date"
-            class="form-control" formControlName="day_gmtt" name="" id="" aria-describedby="helpId" >
-        </div>
-    </div>
-    <!-- end -->
-
-    <div class="col-md-12">
-      <div class="mb-3">
-        <label for=""  class="form-label label-title">Lý do / Reason for reissuance:</label>
-        <div class="list-group" >
-          <label class="list-group-item" *ngFor="let item of listlydo; let i = index">
-            <input class="form-check-input me-1" formArrayName="ly_do" [value]="item.title" (change)="onCheckboxChange($event, 'ly_do')" type="checkbox">
-            {{item.title}}
-          </label>
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">6. Quốc tịch hiện nay / Current Citizenship <span class="text-red-600 font-bold">*</span></label>
+              <select formControlName="national_now"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('national_now')?.invalid && hochieu.get('national_now')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                <option value="" disabled>Vui lòng chọn quốc gia - Vùng lãnh thổ</option>
+                <option [value]="item.name" *ngFor="let item of listnation">{{item.name}}</option>
+              </select>
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('national_now')?.invalid && hochieu.get('national_now')?.touched">Vui lòng chọn quốc gia</span>
+            </div>
           </div>
-      </div>
-    </div>
-    <!-- end -->
-    <div class="col-md-12">
-      <div class="mb-3">
-      <label for="" class="form-label label-title">Đề nghị cấp giấy miễn thị thực loại / Requesting for a Visa Exemption Certificate in form of:</label>
-             <div class="form-check">
-               <input class="form-check-input" formControlName="de_nghi" type="radio" value="Quyển rời / A detached certificate" id="" checked>
-               <label class="form-check-label" for="">
-                Quyển rời / A detached certificate
-               </label>
-             </div>
-             <div class="form-check">
-               <input class="form-check-input" formControlName="de_nghi" type="radio" value="Giấy dán vào hộ chiếu / A stamped certificate" id="">
-               <label class="form-check-label" for="">
-                Giấy dán vào hộ chiếu / A stamped certificate
-               </label>
-             </div>
-             </div>
-  </div>
 
-    <div class="col-md-12">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Nộp hồ sơ xin cấp Giấy miễn thị thực tại / Submit dossiers to apply for Certificate of visa exemption in </label>
-        <select  class="form-control"  formControlName="address_single" name="" id="">
-            <option value="" disabled>Vui lòng chọn quốc gia - Vùng lãnh thổ</option>
-            <option [value]="item.name" *ngFor="let item of listnation" >{{item.name}}</option>
-        </select>
-      </div>
-  </div>
-
-    <div class="col-md-12">
-      <div class="mb-3">
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" formControlName="check" type="checkbox" id="">
-          <label class="form-check-label" for="">Tôi xin cam đoan những thông tin trên là đúng sự thật.</label>
+          <!-- Section 2 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">2</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                Thông tin hộ chiếu & liên hệ
+                <span class="block text-sm italic font-normal mt-1">Passport & Contact Information</span>
+              </h2>
+            </div>
           </div>
-      </div>
-  </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12">
+              <label class="block text-sm font-semibold text-gray-800 mb-1">
+                7. Hộ chiếu/giấy tờ có giá trị đi lại quốc tế số <br/>
+                <span class="font-normal text-gray-500 italic">Passport / Permanent Residence Document issued by foreign country</span>
+              </label>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Số / No <span class="text-red-600 font-bold">*</span></label>
+              <input type="text" formControlName="passport" placeholder="Nhập Hộ chiếu số"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('passport')?.invalid && hochieu.get('passport')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('passport')?.invalid && hochieu.get('passport')?.touched">Hộ chiếu không được để trống</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Giá trị đến / Date of Expiring</label>
+              <input type="date" formControlName="day_passport"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Cơ quan cấp / Issuing Authority</label>
+              <input type="text" formControlName="address_passport" placeholder="Cơ quan cấp"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">8. Nghề nghiệp / Occupation <span class="text-red-600 font-bold">*</span></label>
+              <input type="text" formControlName="job" placeholder="Nhập Nghề nghiệp"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('job')?.invalid && hochieu.get('job')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('job')?.invalid && hochieu.get('job')?.touched">Nghề nghiệp không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Điện thoại / Phone <span class="text-red-600 font-bold">*</span></label>
+              <input type="number" formControlName="phone" placeholder="Nhập Số điện thoại"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('phone')?.invalid && hochieu.get('phone')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('phone')?.invalid && hochieu.get('phone')?.touched">Số điện thoại không được để trống</span>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">9. Địa chỉ cư trú, nơi làm việc hiện nay ở nước ngoài / Current residential, business address abroad <span class="text-red-600 font-bold">*</span></label>
+              <input type="text" formControlName="address_foreign" placeholder="Nhập Địa chỉ"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('address_foreign')?.invalid && hochieu.get('address_foreign')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('address_foreign')?.invalid && hochieu.get('address_foreign')?.touched">Địa chỉ không được để trống</span>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">10. Địa chỉ cư trú ở Việt Nam trước khi xuất cảnh định cư ở nước ngoài (nếu có) / Previous residential address in Viet Nam before residing abroad</label>
+              <input type="text" formControlName="address_before_foreign" placeholder="Nhập Địa chỉ cư trú tại nước ngoài"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('address_before_foreign')?.invalid && hochieu.get('address_before_foreign')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('address_before_foreign')?.invalid && hochieu.get('address_before_foreign')?.touched">Địa chỉ cư trú được để trống</span>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">11. Địa chỉ liên hệ tại Việt Nam / Contact address in Viet Nam <span class="text-red-600 font-bold">*</span></label>
+              <input type="text" formControlName="address_vn" placeholder="Nhập Địa chỉ thường trú ở trong nước trước khi xuất cảnh"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('address_vn')?.invalid && hochieu.get('address_vn')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="hochieu.get('address_vn')?.invalid && hochieu.get('address_vn')?.touched">Địa chỉ trong nước không được để trống</span>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">3</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                Trẻ em đi cùng
+                <span class="block text-sm italic font-normal mt-1">Accompanying Children (under 14 years old)</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12">
+              <label class="block text-sm font-semibold text-gray-800 mb-1">
+                12. Trẻ em (dưới 14 tuổi) đi cùng hộ chiếu / giấy tờ thường trú <br/>
+                <span class="font-normal text-gray-500 italic">Accompanying Children (under 14 years old) included in the applicant's Passport/Permanent Residence Document travelling with</span>
+              </label>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Họ tên - Fullname</label>
+              <input type="text" formControlName="name_children_go_small_14" placeholder="Nhập Họ và tên trẻ"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Giới tính - Gender</label>
+              <div class="flex flex-wrap gap-4 mt-2">
+                <div class="flex items-center gap-2">
+                  <input type="radio" formControlName="gender_children_go_small_14" value="Nam" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">Nam</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="radio" formControlName="gender_children_go_small_14" value="Nữ" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">Nữ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Ngày sinh - Date of birth</label>
+              <input type="date" formControlName="date_children_go_small_14"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+          </div>
+
+          <!-- Section 4 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">4</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                Giấy tờ chứng minh thuộc diện miễn thị thực
+                <span class="block text-sm italic font-normal mt-1">Supporting documents to prove eligibility</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12">
+              <label class="block text-base font-semibold text-gray-800 mb-3 border-b border-gray-100 pb-2">
+                13. Giấy tờ chứng minh thuộc diện cấp giấy MTT / Supporting documents to prove the eligibility
+              </label>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-semibold text-teal-700 bg-teal-50 p-2 rounded-t-md border border-teal-100">
+                Đối với người VN định cư ở nước ngoài / For the Vietnamese residing abroad
+              </label>
+              <div class="border border-gray-200 rounded-b-md p-4 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer" *ngFor="let item of listcheckbox_MTT; let i = index">
+                  <input type="checkbox" formArrayName="checkmtt" [value]="item.title" (change)="onCheckboxChange($event, 'checkmtt')" 
+                    class="w-4 h-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500 mt-1">
+                  <span class="text-sm text-gray-700">{{item.title}}</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2 mt-4">
+              <label class="block text-sm font-semibold text-teal-700 bg-teal-50 p-2 rounded-t-md border border-teal-100">
+                Đối với người nước ngoài là vợ, chồng, con của người Việt Nam định cư ở nước ngoài hoặc công dân Việt Nam / For foreigners who are spouses, children of Vietnamese overseas or Vietnamese citizens
+              </label>
+              <div class="border border-gray-200 rounded-b-md p-4 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer" *ngFor="let item of listcheckbox_nc_ngoai; let i = index">
+                  <input type="checkbox" formArrayName="check_people_foreign" [value]="item.title" (change)="onCheckboxChange($event, 'check_people_foreign')" 
+                    class="w-4 h-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500 mt-1">
+                  <span class="text-sm text-gray-700">{{item.title}}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">5</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                Yêu cầu cấp lại & Cam đoan
+                <span class="block text-sm italic font-normal mt-1">Reissuance & Declaration</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12">
+              <label class="block text-base font-semibold text-gray-800 mb-3 border-b border-gray-100 pb-2">
+                Đối với trường hợp yêu cầu cấp lại Giấy MTT đã được cấp trước đây / For cases of reissuance of visa exemption certificate
+              </label>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Số GMTT / Serie</label>
+              <input type="number" formControlName="Gmtt" placeholder="Nhập Số GMTT / Serie"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Ngày cấp / Date of issue</label>
+              <input type="date" formControlName="day_gmtt"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2 mt-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Lý do / Reason for reissuance:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <label class="flex items-center gap-3 cursor-pointer bg-gray-50 border border-gray-200 p-3 rounded-md hover:bg-gray-100 transition-colors" *ngFor="let item of listlydo; let i = index">
+                  <input type="checkbox" formArrayName="ly_do" [value]="item.title" (change)="onCheckboxChange($event, 'ly_do')" 
+                    class="w-4 h-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">{{item.title}}</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2 mt-4">
+              <label class="block text-sm font-medium text-gray-700 mb-2">Đề nghị cấp giấy miễn thị thực loại / Requesting for a Visa Exemption Certificate in form of:</label>
+              <div class="flex flex-col sm:flex-row gap-4">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="radio" formControlName="de_nghi" value="Quyển rời / A detached certificate" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">Quyển rời / A detached certificate</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="radio" formControlName="de_nghi" value="Giấy dán vào hộ chiếu / A stamped certificate" class="w-4 h-4 text-teal-600 border-gray-300 focus:ring-teal-500">
+                  <span class="text-sm text-gray-700">Giấy dán vào hộ chiếu / A stamped certificate</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2 mt-4">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nộp hồ sơ xin cấp Giấy miễn thị thực tại / Submit dossiers to apply for Certificate of visa exemption in</label>
+              <select formControlName="address_single"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                <option value="" disabled>Vui lòng chọn quốc gia - Vùng lãnh thổ</option>
+                <option [value]="item.name" *ngFor="let item of listnation">{{item.name}}</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-12 mt-6 p-4 bg-teal-50 border border-teal-200 rounded-lg">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" formControlName="check" class="w-5 h-5 text-teal-600 border-gray-300 rounded focus:ring-teal-500">
+                <span class="text-base font-semibold text-teal-900">Tôi xin cam đoan những thông tin trên là đúng sự thật. / I swear the above information is true to the best of my knowledge and belief.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4 mt-8 pt-6 border-t border-gray-200">
+            <button type="submit"
+              class="inline-flex items-center justify-center px-8 py-3 text-[15px] font-semibold text-white bg-teal-600 rounded-lg shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all">
+              <i class="pi pi-check-circle mr-2"></i>Hoàn Thành
+            </button>
+            <button type="button" (click)="hochieu.reset()"
+              class="inline-flex items-center justify-center px-8 py-3 text-[15px] font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-all">
+              <i class="pi pi-refresh mr-2"></i>Làm lại
+            </button>
+          </div>
 
         </div>
-
-        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
     </form>
-      </div>
-    </div>
-
-
   </div>
-
 </section>

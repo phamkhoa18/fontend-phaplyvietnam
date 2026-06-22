@@ -1,55 +1,53 @@
-<section class="form lylichtuphap">
-  <div class="container">
-      <form [formGroup]="moiquanhevochong">
-        <div class="form_80" style="border-radius: 10px;">
-          <!-- title -->
-          <div class="mat-card" style="padding: 0;">
-              <div class="HeaderCenter" style="
-              border-radius: 10px;">
-                <span class="d-flex align-items-center flex-column"
-                  style="
-                  background-color: #1A8B83;
-                  padding: 20px;
-                  border-radius: 10px;">
-                  <b class="header-title" style="color: #fff;">{{ 'FORM_MOIQUANHEVOCHONG.TITLE' | translate }}</b>
-                  <b class="sub-title"><i  style="color: #fff;" >{{ 'FORM_MOIQUANHEVOCHONG.DESCRIPTION' | translate }}</i></b>
-                </span>
-              </div>
-          </div>
-
-           <!-- content -->
-           <div class="mat-card">
-            <div class="header-child header-a position-relative">
-              <div class="stt"><span>1</span></div>
-              <div class="content-header">
-                <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.TITLE' | translate }}
-                </h2>
-              </div>
+<section class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <form [formGroup]="moiquanhevochong">
+      <div class="bg-white rounded-xl shadow-sm">
+        <div class="relative bg-gradient-to-br from-teal-600 via-teal-700 to-teal-800 rounded-t-xl">
+          <div class="px-6 py-8 sm:px-10 sm:py-10">
+            <div class="mx-auto max-w-3xl text-center">
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.TITLE' | translate }}
+              </h1>
+              <p class="mt-2 text-xs sm:text-sm text-teal-50/90 font-normal italic">
+                {{ 'FORM_MOIQUANHEVOCHONG.DESCRIPTION' | translate }}
+              </p>
             </div>
-          <div class="row" style="padding-top: 15px;">
+          </div>
+        </div>
+        <div class="p-6 md:p-8">
+<div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">1</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.TITLE' | translate }}
+                
+              </h2>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-8">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-8">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   1. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.NAME' | translate }} <span class="request"> *</span>
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'name'"
                   [ngClass]="{'valid': moiquanhevochong.get('name').invalid && (moiquanhevochong.get('name').dirty || moiquanhevochong.get('name').touched)}"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('name') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('name') != ''">
                   {{ this.getErrorMessage('name') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-4">
-              <div class="d-flex flex-column pb-3">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-4">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   2. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.BIRTH' | translate }} <span class="request"> *</span>
                 </label>
-                <p-calendar placeholder="dd/mm/yyyy"
+                <p-calendar styleClass="w-full" class="w-full" placeholder="dd/mm/yyyy"
                 [dateFormat]="'dd/mm/yy'"
                 formControlName="date"
                 (onSelect)="onDateChange($event, 'date')"
@@ -62,76 +60,76 @@
                   </ng-template>
               </p-calendar>
 
-              <span class="error-message" *ngIf="getErrorMessage('date') != ''">
+              <span class="text-red-600 text-sm mt-1" *ngIf="getErrorMessage('date') != ''">
                 {{ getErrorMessage('date') }}
               </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   3. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.ADDRESS' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'address'"
                   [placeholder]="placeholder"
                 />
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   4. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.PHONE' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'phone'"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('phone') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('phone') != ''">
                   {{ this.getErrorMessage('phone') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   5. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.EMAIL' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'email'"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('email') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('email') != ''">
                   {{ this.getErrorMessage('email') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-8">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-8">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   6. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.NAME_2' | translate }} <span class="request"> *</span>
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'name_2'"
                   [ngClass]="{'valid': moiquanhevochong.get('name_2').invalid && (moiquanhevochong.get('name_2').dirty || moiquanhevochong.get('name_2').touched)}"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('name_2') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('name_2') != ''">
                   {{ this.getErrorMessage('name_2') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-4">
-              <div class="d-flex flex-column pb-3">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-4">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   7. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.BIRTH_2' | translate }}
                 </label>
-                <p-calendar placeholder="dd/mm/yyyy"
+                <p-calendar styleClass="w-full" class="w-full" placeholder="dd/mm/yyyy"
                 [dateFormat]="'dd/mm/yy'"
                 formControlName="date_2"
                 (onSelect)="onDateChange($event, 'date_2')"
@@ -144,208 +142,210 @@
                   </ng-template>
               </p-calendar>
 
-              <span class="error-message" *ngIf="getErrorMessage('date_2') != ''">
+              <span class="text-red-600 text-sm mt-1" *ngIf="getErrorMessage('date_2') != ''">
                 {{ getErrorMessage('date_2') }}
               </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   8. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.ADDRESS_2' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'address_2'"
                   [placeholder]="placeholder"
                 />
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   9. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.START_MQH' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'start_mqh'"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('start_mqh') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('start_mqh') != ''">
                   {{ this.getErrorMessage('start_mqh') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   10. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.CHINHTHUC_VOCHONG' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'chinhthuc'"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('chinhthuc') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('chinhthuc') != ''">
                   {{ this.getErrorMessage('chinhthuc') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   11. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_1.NGAY_CHUNGSONG' | translate }}
                 </label>
-                <input type="text" pInputText
+                <input type="text" pInputText class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [formControlName]="'chungsong'"
                   [placeholder]="placeholder"
                 />
-                <span class="error-message" *ngIf="this.getErrorMessage('chungsong') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('chungsong') != ''">
                   {{ this.getErrorMessage('chungsong') }}
                 </span>
               </div>
             </div>
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>2</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">2</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   12. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.FIRST_MEET_PLACE' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'gapnhau'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('gapnhau') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('gapnhau') != ''">
                   {{ this.getErrorMessage('gapnhau') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   13. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.FIRST_CONVERSATION' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'chudong'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('chudong') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('chudong') != ''">
                   {{ this.getErrorMessage('chudong') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   14. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.FIRST_IMPRESSION' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'antuong'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('antuong') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('antuong') != ''">
                   {{ this.getErrorMessage('antuong') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   15. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.ATTRACTION' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'thuhut'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('thuhut') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('thuhut') != ''">
                   {{ this.getErrorMessage('thuhut') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   16. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.INITIAL_DISCUSSIONS' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'thaoluan'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('thaoluan') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('thaoluan') != ''">
                   {{ this.getErrorMessage('thaoluan') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   17. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.OFFICIAL_DATING' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'timehenho'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('timehenho') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('timehenho') != ''">
                   {{ this.getErrorMessage('timehenho') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   18. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_2.MEETING_FREQUENCY' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'timebatdau'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('timebatdau') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('timebatdau') != ''">
                   {{ this.getErrorMessage('timebatdau') }}
                 </span>
               </div>
@@ -353,76 +353,78 @@
 
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>3</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">3</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   19. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.START_LIVING_TOGETHER' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'songchung'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('songchung') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('songchung') != ''">
                   {{ this.getErrorMessage('songchung') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-6">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   20. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.FIRST_HOME_ADDRESS' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'addresshenho'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('addresshenho') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('addresshenho') != ''">
                   {{ this.getErrorMessage('addresshenho') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   21. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.WHO_SUGGESTED' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'denghisongchung'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('denghisongchung') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('denghisongchung') != ''">
                   {{ this.getErrorMessage('denghisongchung') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   22. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.HOUSEWORK_DIVISION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.DES_HOUSEWORK_DIVISION' | translate }}</li>
@@ -432,97 +434,99 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'phancong'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('phancong') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('phancong') != ''">
                   {{ this.getErrorMessage('phancong') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   23. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.DAILY_ACTIVITIES' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'hoatdong'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('hoatdong') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('hoatdong') != ''">
                   {{ this.getErrorMessage('hoatdong') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   24. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_3.COVID_ADAPTATION' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'covid'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('covid') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('covid') != ''">
                   {{ this.getErrorMessage('covid') }}
                 </span>
               </div>
             </div>
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>4</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">4</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   25. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.WORK_TOGETHER' | translate }} <span class="request"> *</span>
                 </label>
-                <div class="d-flex flex-wrap gap-3 align-content-center pb-2" style="height: 100%;">
-                  <div class="d-flex align-items-center">
+                <div class="flex flex-wrap gap-6 mt-2">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'chungcty'" [value]="'Có'"  />
-                    <label for="male" class="ms-2">{{ 'SECTION_HOME.YES' | translate }}</label>
+                    <label for="male" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.YES' | translate }}</label>
                   </div>
-                  <div class="d-flex align-items-center">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'chungcty'" [value]="'Không'"  />
-                    <label for="female" class="ms-2">{{ 'SECTION_HOME.NO' | translate }}</label>
+                    <label for="female" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.NO' | translate }}</label>
                   </div>
                 </div>
 
-                <span class="error-message" *ngIf="this.getErrorMessage('chungcty') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('chungcty') != ''">
                   {{ this.getErrorMessage('chungcty') }}
                 </span>
 
-                <div class="d-flex rounded flex-column pt-2" *ngIf="this.moiquanhevochong.get('chungcty').value === 'Có'">
-                    <div class="row">
-                        <div class="col-md-12 d-flex align-items-end">
-                          <div class="d-flex flex-column pb-3" style="width: 100%;">
-                            <label class="d-block font-weight-bold mb-2 title-input">
+                <div class="flex flex-col gap-2 mt-4" *ngIf="this.moiquanhevochong.get('chungcty').value === 'Có'">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+                        <div class="md:col-span-12 d-flex align-items-end">
+                          <div class="flex flex-col gap-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
                               {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.DES_WORK_TOGETHER' | translate }}
                             </label>
                             <textarea
                               rows="4"
                               cols="30"
                               style="resize: none;"
-                              pInputTextarea
+                              pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                               [placeholder]="placeholder2"
                               [formControlName]="'deschungcty'">
                             </textarea>
@@ -533,38 +537,38 @@
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   26. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.JOINT_BANK_ACCOUNT' | translate }} <span class="request"> *</span>
                 </label>
-                <div class="d-flex flex-wrap gap-3 align-content-center pb-2" style="height: 100%;">
-                  <div class="d-flex align-items-center">
+                <div class="flex flex-wrap gap-6 mt-2">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'chungbank'" [value]="'Có'"  />
-                    <label for="male" class="ms-2">{{ 'SECTION_HOME.YES' | translate }}</label>
+                    <label for="male" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.YES' | translate }}</label>
                   </div>
-                  <div class="d-flex align-items-center">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'chungbank'" [value]="'Không'"  />
-                    <label for="female" class="ms-2">{{ 'SECTION_HOME.NO' | translate }}</label>
+                    <label for="female" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.NO' | translate }}</label>
                   </div>
                 </div>
 
-                <span class="error-message" *ngIf="this.getErrorMessage('chungbank') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('chungbank') != ''">
                   {{ this.getErrorMessage('chungbank') }}
                 </span>
 
-                <div class="d-flex rounded flex-column pt-2" *ngIf="this.moiquanhevochong.get('chungbank').value === 'Có'">
-                    <div class="row">
-                        <div class="col-md-12 d-flex align-items-end">
-                          <div class="d-flex flex-column pb-3" style="width: 100%;">
-                            <label class="d-block font-weight-bold mb-2 title-input">
+                <div class="flex flex-col gap-2 mt-4" *ngIf="this.moiquanhevochong.get('chungbank').value === 'Có'">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+                        <div class="md:col-span-12 d-flex align-items-end">
+                          <div class="flex flex-col gap-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
                               {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.DES_JOINT_BANK_ACCOUNT' | translate }}
                             </label>
                             <textarea
                               rows="4"
                               cols="30"
                               style="resize: none;"
-                              pInputTextarea
+                              pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                               [placeholder]="placeholder2"
                               [formControlName]="'deschungbank'">
                             </textarea>
@@ -575,61 +579,61 @@
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   27. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.SHARED_EXPENSES' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'khoanphi'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('khoanphi') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('khoanphi') != ''">
                   {{ this.getErrorMessage('khoanphi') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   28. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.JOINT_LOANS_INVESTMENTS' | translate }}
                 </label>
-                <div class="d-flex flex-wrap gap-3 align-content-center pb-2" style="height: 100%;">
-                  <div class="d-flex align-items-center">
+                <div class="flex flex-wrap gap-6 mt-2">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'dautuchung'" [value]="'Có'"  />
-                    <label for="male" class="ms-2">{{ 'SECTION_HOME.YES' | translate }}</label>
+                    <label for="male" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.YES' | translate }}</label>
                   </div>
-                  <div class="d-flex align-items-center">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'dautuchung'" [value]="'Không'"  />
-                    <label for="female" class="ms-2">{{ 'SECTION_HOME.NO' | translate }}</label>
+                    <label for="female" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.NO' | translate }}</label>
                   </div>
                 </div>
 
-                <span class="error-message" *ngIf="this.getErrorMessage('dautuchung') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('dautuchung') != ''">
                   {{ this.getErrorMessage('dautuchung') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   29. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_4.JOINT_ASSETS' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'taisankhac'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('taisankhac') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('taisankhac') != ''">
                   {{ this.getErrorMessage('taisankhac') }}
                 </span>
               </div>
@@ -637,48 +641,50 @@
 
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>5</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_5.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">5</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_5.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   30. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_5.TRAVEL_HISTORY' | translate }} <span class="request"> *</span>
                 </label>
-                <div class="d-flex flex-wrap gap-3 align-content-center pb-2" style="height: 100%;">
-                  <div class="d-flex align-items-center">
+                <div class="flex flex-wrap gap-6 mt-2">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'dulich'" [value]="'Có'"  />
-                    <label for="male" class="ms-2">{{ 'SECTION_HOME.YES' | translate }}</label>
+                    <label for="male" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.YES' | translate }}</label>
                   </div>
-                  <div class="d-flex align-items-center">
+                  <div class="flex items-center gap-2">
                     <p-radioButton [formControlName]="'dulich'" [value]="'Không'"  />
-                    <label for="female" class="ms-2">{{ 'SECTION_HOME.NO' | translate }}</label>
+                    <label for="female" class="text-sm text-gray-700 cursor-pointer">{{ 'SECTION_HOME.NO' | translate }}</label>
                   </div>
                 </div>
 
-                <span class="error-message" *ngIf="this.getErrorMessage('dulich') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('dulich') != ''">
                   {{ this.getErrorMessage('dulich') }}
                 </span>
 
-                <div class="d-flex rounded flex-column pt-2" *ngIf="this.moiquanhevochong.get('dulich').value === 'Có'">
-                    <div class="row">
-                        <div class="col-md-12 d-flex align-items-end">
-                          <div class="d-flex flex-column pb-3" style="width: 100%;">
-                            <label class="d-block font-weight-bold mb-2 title-input">
+                <div class="flex flex-col gap-2 mt-4" *ngIf="this.moiquanhevochong.get('dulich').value === 'Có'">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+                        <div class="md:col-span-12 d-flex align-items-end">
+                          <div class="flex flex-col gap-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
                               {{ 'FORM_MOIQUANHEVOCHONG.PHAN_5.DES_TRAVEL_HISTORY' | translate }}
                             </label>
                             <textarea
                               rows="4"
                               cols="30"
                               style="resize: none;"
-                              pInputTextarea
+                              pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                               [placeholder]="placeholder2"
                               [formControlName]="'desdulich'">
                             </textarea>
@@ -689,58 +695,60 @@
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   31. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_5.MEMORABLE_TRIP' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'dangnho'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('dangnho') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('dangnho') != ''">
                   {{ this.getErrorMessage('dangnho') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="d-block font-weight-bold mb-2 title-input">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   32. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_5.FUTURE_TRAVEL_PLANS' | translate }}
                 </label>
                 <textarea
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'kehoach'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('kehoach') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('kehoach') != ''">
                   {{ this.getErrorMessage('kehoach') }}
                 </span>
               </div>
             </div>
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>6</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">6</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   33. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.INTRODUCING_FAMILY.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.INTRODUCING_FAMILY.DES' | translate }}</li>
@@ -750,19 +758,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'gioithieu2ben'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('gioithieu2ben') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('gioithieu2ben') != ''">
                   {{ this.getErrorMessage('gioithieu2ben') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   34. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.MEETING_IN_LAWS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.MEETING_IN_LAWS.DES' | translate }}</li>
@@ -772,19 +780,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'gapbome'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('gapbome') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('gapbome') != ''">
                   {{ this.getErrorMessage('gapbome') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   35. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.SPOUSE_MEETING_PARENTS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.SPOUSE_MEETING_PARENTS.DES' | translate }}</li>
@@ -794,19 +802,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'gapbomeconlai'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('gapbomeconlai') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('gapbomeconlai') != ''">
                   {{ this.getErrorMessage('gapbomeconlai') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   36. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.FAMILY_EVENTS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.FAMILY_EVENTS.DES' | translate }}</li>
@@ -816,19 +824,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'thamgia'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('thamgia') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('thamgia') != ''">
                   {{ this.getErrorMessage('thamgia') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   37. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.COMMON_FRIENDS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_6.COMMON_FRIENDS.DES' | translate }}</li>
@@ -838,11 +846,11 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'thanthiet'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('thanthiet') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('thanthiet') != ''">
                   {{ this.getErrorMessage('thanthiet') }}
                 </span>
               </div>
@@ -850,19 +858,21 @@
 
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>7</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">7</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   38. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.MARRIAGE_PLANS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.MARRIAGE_PLANS.DES' | translate }}</li>
@@ -872,19 +882,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'kehoachkethon'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('kehoachkethon') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('kehoachkethon') != ''">
                   {{ this.getErrorMessage('kehoachkethon') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   39. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.CHILD_PLANS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.CHILD_PLANS.DES' | translate }}</li>
@@ -894,19 +904,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'kehoachsinhcon'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('kehoachsinhcon') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('kehoachsinhcon') != ''">
                   {{ this.getErrorMessage('kehoachsinhcon') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   40. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.SETTLEMENT_PLANS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.SETTLEMENT_PLANS.DES' | translate }}</li>
@@ -916,19 +926,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'muanha'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('muanha') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('muanha') != ''">
                   {{ this.getErrorMessage('muanha') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   41. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.OTHER_FUTURE_PLANS.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_7.OTHER_FUTURE_PLANS.DES' | translate }}</li>
@@ -938,30 +948,32 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'thuchiencungnhau'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('thuchiencungnhau') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('thuchiencungnhau') != ''">
                   {{ this.getErrorMessage('thuchiencungnhau') }}
                 </span>
               </div>
             </div>
           </div>
 
-          <div class="header-child header-a position-relative">
-            <div class="stt"><span>8</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.TITLE' | translate }}
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">8</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                {{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.TITLE' | translate }}
+              
               </h2>
             </div>
           </div>
 
-          <div class="row" style="padding-top: 15px;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   42. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.RELATIONSHIP_BELIEF.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.RELATIONSHIP_BELIEF.DES' | translate }}</li>
@@ -971,19 +983,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'tinmqh'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('tinmqh') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('tinmqh') != ''">
                   {{ this.getErrorMessage('tinmqh') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   43. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.CONFLICT_RESOLUTION.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.CONFLICT_RESOLUTION.DES' | translate }}</li>
@@ -993,19 +1005,19 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'khokhan'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('khokhan') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('khokhan') != ''">
                   {{ this.getErrorMessage('khokhan') }}
                 </span>
               </div>
             </div>
 
-            <div class="col-md-12">
-              <div class="d-flex flex-column pb-3" style="height: 100%;">
-                <label class="font-weight-bold mb-2 title-input d-flex flex-column">
+            <div class="md:col-span-12">
+              <div class="flex flex-col gap-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
                   44. {{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.ADDITIONAL_SHARING.QUESTION' | translate }}
                     <ul style="padding: 5px 15px;" class="fst-italic">
                         <li style="font-size: 13px;">{{ 'FORM_MOIQUANHEVOCHONG.PHAN_8.ADDITIONAL_SHARING.DES' | translate }}</li>
@@ -1015,30 +1027,31 @@
                   rows="4"
                   cols="30"
                   style="resize: none;"
-                  pInputTextarea
+                  pInputTextarea class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all"
                   [placeholder]="placeholder2"
                   [formControlName]="'chiasethem'">
                 </textarea>
-                <span class="error-message" *ngIf="this.getErrorMessage('chiasethem') != ''">
+                <span class="text-red-600 text-sm mt-1" *ngIf="this.getErrorMessage('chiasethem') != ''">
                   {{ this.getErrorMessage('chiasethem') }}
                 </span>
               </div>
             </div>
           </div>
 
-            <div class="header-child header-a position-relative" style="margin-top: 10px;">
-              <div class="stt"><span>9</span></div>
-              <div class="content-header">
-                <h2 class="header-title-child d-flex flex-column">HỒ SƠ ĐÍNH KÈM
-                  <b class="sub-title-child"><i> UPLOAD FILE</i></b>
-                </h2>
-              </div>
+            <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">9</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                HỒ SƠ ĐÍNH KÈM
+                    UPLOAD FILE
+              </h2>
             </div>
-            <div class="row" style="padding-top: 15px;">
+          </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
 
-              <div class="col-md-6">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
+              <div class="md:col-span-6">
+                <div class="flex flex-col gap-2">
+                  <label class="block text-sm font-medium text-gray-700 mb-1">
                     Một số loại giấy tờ khác nếu không có trong form vui lòng gửi lên
                   </label>
 
@@ -1049,9 +1062,9 @@
                 </div>
               </div>
 
-              <div class="col-md-6">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
+              <div class="md:col-span-6">
+                <div class="flex flex-col gap-2">
+                  <label class="block text-sm font-medium text-gray-700 mb-1">
                     Nơi upload File (lưu ý tối đa 5mb)
                   </label>
 
@@ -1077,19 +1090,15 @@
                 </div>
               </div>
             </div>
-            <p-toast position="bottom-right" key="br" [breakpoints]="{ '920px': { left: '50%', right: 'auto', transform: 'translateX(-50%)', bottom: '20px', width: 'calc(100% - 32px)', maxWidth: '360px' } }" />
-            <button
-                (click)="submit()"
-                pButton
-                pRipple
-                label="Hoàn Thành"
-                type="submit"
-                class="p-button-success submit_button"
-                >
+            
+<div class="flex flex-wrap justify-center gap-4 mt-8 pt-6 border-t border-gray-200">
+            <button (click)="submit()" pButton pRipple label="Hoàn Thành" type="submit"
+              class="inline-flex items-center justify-center px-8 py-3 text-[15px] font-semibold text-white bg-teal-600 rounded-lg shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all">
             </button>
-
+            <p-toast position="bottom-right" key="br" [breakpoints]="{ '920px': { left: '50%', right: 'auto', transform: 'translateX(-50%)', bottom: '20px', width: 'calc(100% - 32px)', maxWidth: '360px' } }"></p-toast>
           </div>
         </div>
-      </form>
+      </div>
+    </form>
   </div>
 </section>

@@ -219,6 +219,9 @@ parseDate(dateString: string): Date {
       this.hochieu.value.date_thang_now = (date.getMonth() + 1).toString() ;
 
     const formattedValues = { ...this.hochieu.value };
+    if (formattedValues.Date instanceof Date) {
+      formattedValues.Date = formatDate(formattedValues.Date, 'dd/MM/yyyy', 'en-US');
+    }
 
     const arraycontent = [];
     arraycontent.push(formattedValues);

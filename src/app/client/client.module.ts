@@ -58,6 +58,7 @@ import { DitruComponent } from './ditru/ditru.component';
 import { LanhsuComponent } from './lanhsu/lanhsu.component';
 import { Visa600GuideComponent } from './visa600-guide/visa600-guide.component';
 import { SponsorDocumentsComponent } from './sponsor-documents/sponsor-documents.component';
+import { SbsComponent } from './information/sbs/sbs.component';
 // Import các module từ ngx-bootstrap
 // AoT requires an exported function for factories
 export function createTranslateLoader(http: HttpClient) {
@@ -112,6 +113,7 @@ export function createTranslateLoader(http: HttpClient) {
     LanhsuComponent,
     Visa600GuideComponent,
     SponsorDocumentsComponent,
+    SbsComponent,
   ],
   providers : [
     OpenAI

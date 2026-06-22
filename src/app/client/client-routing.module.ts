@@ -40,6 +40,7 @@ import { DitruComponent } from './ditru/ditru.component';
 import { NhanhieuComponent } from '../information/nhanhieu/nhanhieu.component';
 import { Visa600GuideComponent } from './visa600-guide/visa600-guide.component';
 import { SponsorDocumentsComponent } from './sponsor-documents/sponsor-documents.component';
+import { SbsComponent } from './information/sbs/sbs.component';
 
 
 
@@ -86,6 +87,7 @@ const routes: Routes = [
         {path : 'dang-ky/giay-uy-quyen' , component : GiayuyquyenComponent} ,
         {path : 'dang-ky/moi-quan-he-vo-chong' , component : DangkymoiquanhevochongComponent} ,
         {path : 'thong-tin/dang-ky-nhan-hieu' , component : NhanhieuComponent} ,
+        {path : 'thong-tin/ho-so-dang-ky-sbs' , component : SbsComponent} ,
         { path: 'lanhsu', component: LanhsuComponent },
         { path: 'ditru', component: DitruComponent },
         { path: 'huong-dan/gio-to-co-nguoi-nha-bao-lanh-visa600', component: Visa600GuideComponent },

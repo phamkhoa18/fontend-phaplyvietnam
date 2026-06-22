@@ -1,373 +1,394 @@
-<!-- <app-loading *ngIf="isLoading"></app-loading> -->
-
-
-<section class="news_detail">
-  <div class="top_news" [ngStyle]="{ 'background-image': 'url(' + api.URL + '/uploads/' + 'contact.webp' + ')' }" >
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-              <div class="content_news_detail">
-                    <h1 class="content_news_detail_title">
-                      Giấy khai sinh cho trẻ em Việt Nam sinh ra tại nước ngoài
-                    </h1>
-                  </div>
+<section class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <form [formGroup]="lylichtuphap" (ngSubmit)="submit()">
+      <div class="bg-white rounded-xl shadow-sm">
+        <!-- Title Header -->
+        <div class="relative bg-gradient-to-br from-teal-600 via-teal-700 to-teal-800 rounded-t-xl">
+          <div class="px-6 py-8 sm:px-10 sm:py-10">
+            <div class="mx-auto max-w-3xl text-center">
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight uppercase">
+                Tờ khai sinh cho trẻ em Việt Nam sinh ra tại nước ngoài
+              </h1>
+              <p class="mt-2 text-xs sm:text-sm text-teal-50/90 font-normal italic">
+                Giấy khai sinh cho trẻ em Việt Nam sinh ra tại nước ngoài
+              </p>
             </div>
+          </div>
         </div>
-    </div>
-  </div>
 
+        <!-- Content Body -->
+        <div class="p-6 md:p-8">
+          
+          <!-- Section 1 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">1</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                THÔNG TIN NGƯỜI YÊU CẦU
+              </h2>
+            </div>
+          </div>
 
-  <div class="content_news" >
-    <div class="container">
-      <h2 class="content_news_detail_title" style="color:black !important; padding-bottom: 25px !important; font-size: 2rem !important; " >
-        Tờ khai sinh cho trẻ em Việt Nam sinh ra tại nước ngoài
-      </h2>
-      <div class="row row_content_news">
-          <!-- HỌ VÀ TÊN -->
-          <form  [formGroup]="lylichtuphap" (ngSubmit)="submit()" >
-              <div class="row form">
-                    <!-- Ho va ten -->
-                <div class="col-md-6">
-                    <div class="mb-3">
-                      <label for="" class="form-label label-title">Họ, chữ đệm, tên người yêu cầu:<span class="request"> *</span> </label>
-                      <input type="text"  formControlName="fullname_req"
-                        class="form-control" name="" id="" aria-describedby="helpId" placeholder="Nhập Họ và Tên">
-                        <small class="text-danger" *ngIf="lylichtuphap.get('fullname_req')?.invalid && lylichtuphap.get('fullname_req')?.touched">
-                          Họ và tên không được để trống
-                        </small>
-                    </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Họ, chữ đệm, tên người yêu cầu: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="fullname_req" placeholder="Nhập Họ và Tên"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('fullname_req')?.invalid && lylichtuphap.get('fullname_req')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('fullname_req')?.invalid && lylichtuphap.get('fullname_req')?.touched">Họ và tên không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Giấy tờ tùy thân (1) (CMND/CCCD/Hộ chiếu): <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="cmnd_req" placeholder="Nhập Giấy tờ tùy thân"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('cmnd_req')?.invalid && lylichtuphap.get('cmnd_req')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('cmnd_req')?.invalid && lylichtuphap.get('cmnd_req')?.touched">Giấy tờ tùy thân không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Nơi cư trú (2): <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="address_req" placeholder="Nhập Nơi cư trú"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('address_req')?.invalid && lylichtuphap.get('address_req')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('address_req')?.invalid && lylichtuphap.get('address_req')?.touched">Nơi cư trú không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quan hệ với người được khai sinh:
+              </label>
+              <input type="text" pInputText formControlName="relationship_req" placeholder="Nhập Quan hệ với người được khai sinh"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">2</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                THÔNG TIN NGƯỜI ĐƯỢC KHAI SINH
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12">
+              <label class="block text-sm font-bold text-teal-800 mb-2">Đề nghị ghi vào sổ hộ tịch việc khai sinh cho người có tên dưới đây:</label>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Họ, chữ đệm, tên: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="fullname" placeholder="Nhập Họ, chữ đệm, tên"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('fullname')?.invalid && lylichtuphap.get('fullname')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('fullname')?.invalid && lylichtuphap.get('fullname')?.touched">Tên không được để trống</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Giới tính: <span class="text-red-600 font-bold">*</span></label>
+              <div class="flex flex-wrap gap-4 mt-1">
+                <div class="flex items-center gap-2">
+                  <p-radioButton formControlName="gender" value="Nam" inputId="gender_nam"></p-radioButton>
+                  <label for="gender_nam" class="text-sm text-gray-700 cursor-pointer">Nam</label>
                 </div>
-                <div class="col-md-6">
-                  <div class="mb-3">
-                    <label for="" class="form-label label-title">Giấy tờ tùy thân (1)( cmnd/cccd ): <span class="request"> *</span> </label>
-                    <input type="text"
-                      class="form-control" formControlName="cmnd_req" aria-describedby="helpId" placeholder="Nhập Giấy tờ tùy thân">
-                      <small class="text-danger" *ngIf="lylichtuphap.get('cmnd_req')?.invalid && lylichtuphap.get('cmnd_req')?.touched">
-                        Giấy tờ tùy thân không được để trống
-                      </small>
-                  </div>
-              </div>
-            <!-- end -->
-
-            <!-- Ngày tháng năm -->
-              <div class="col-md-6">
-                <div class="mb-3">
-                  <label for="" class="form-label label-title">Nơi cư trú (2): <span class="request"> *</span> </label>
-                  <input type="text" formControlName="address_req"
-                    class="form-control"  id="" aria-describedby="helpId" placeholder="Nhập Nơi cư trú">
-                    <small class="text-danger" *ngIf="lylichtuphap.get('address_req')?.invalid && lylichtuphap.get('address_req')?.touched">
-                      Nơi cư trú không được để trống
-                    </small>
+                <div class="flex items-center gap-2">
+                  <p-radioButton formControlName="gender" value="Nữ" inputId="gender_nu"></p-radioButton>
+                  <label for="gender_nu" class="text-sm text-gray-700 cursor-pointer">Nữ</label>
                 </div>
-            </div>
-
-          <div class="col-md-6">
-            <div class="mb-3">
-              <label for="" class="form-label label-title">Quan hệ với người được khai sinh: </label>
-              <input type="text"
-                class="form-control" formControlName="relationship_req" aria-describedby="helpId" placeholder="Nhập Quan hệ với người được khai sinh">
-
-            </div>
-        </div>
-            <!-- end -->
-
-            <label for="" class="form-label label-title">Đề nghị ghi vào sổ hộ tịch việc khai sinh cho người có tên dưới đây:<span class="request"> *</span> </label>
-            <br>
-            <br>
-            <!-- 5. Dân tộc -->
-            <div class="col-md-12">
-              <div class="mb-3">
-                <label for="" class="form-label label-title">Họ, chữ đệm, tên:<span class="request"> *</span> </label>
-                <input type="input"
-                  class="form-control" formControlName="fullname" name="" id="" aria-describedby="helpId" placeholder="Nhập Họ, chữ đệm, tên">
-                  <small class="text-danger" *ngIf="lylichtuphap.get('fullname')?.invalid && lylichtuphap.get('fullname')?.touched">
-                  Tên không được để trống
-                  </small>
               </div>
-          </div>
-          <!-- end -->
-             <!-- 6. Họ chiếu -->
-             <div class="col-md-4">
-              <label for="" class="form-label label-title">Giới tính:<span class="request"> *</span> </label>
-             <div class="form-check">
-               <input class="form-check-input" type="radio"  formControlName="gender" value="Nam" id="" checked>
-               <label class="form-check-label" for="nam">
-                 Nam
-               </label>
-             </div>
-             <div class="form-check">
-               <input class="form-check-input" type="radio" formControlName="gender" value="Nữ" id="">
-               <label class="form-check-label" for="nu">
-                 Nữ
-               </label>
-             </div>
-          </div>
-          <div class="col-md-4">
-            <div class="mb-3">
-              <label for="" class="form-label label-title">
-                Dân tộc: </label>
-              <input type="text"
-                class="form-control" formControlName="nation" name="" id="" aria-describedby="helpId" placeholder="Nhập dân tộc">
             </div>
-        </div>
-        <div class="col-md-4">
-          <div class="mb-3">
-            <label for="" class="form-label label-title">Quốc tịch: <span class="request"> *</span> </label>
-            <input type="text"
-              class="form-control" formControlName="national" name="" id="" aria-describedby="helpId" placeholder="Nhập Quốc tịch">
-              <small class="text-danger" *ngIf="lylichtuphap.get('national')?.invalid && lylichtuphap.get('national')?.touched">
-              Quốc tịch không được để trống
-              </small>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Dân tộc:
+              </label>
+              <input type="text" pInputText formControlName="nation" placeholder="Nhập dân tộc"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quốc tịch: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="national" placeholder="Nhập Quốc tịch"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('national')?.invalid && lylichtuphap.get('national')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('national')?.invalid && lylichtuphap.get('national')?.touched">Quốc tịch không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Ngày, tháng, năm sinh: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="date" pInputText formControlName="date"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('date')?.invalid && lylichtuphap.get('date')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('date')?.invalid && lylichtuphap.get('date')?.touched">Năm sinh không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Ghi bằng chữ:
+              </label>
+              <input type="text" pInputText formControlName="date_text" placeholder="Nhập chữ ngày sinh"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Nơi sinh (3): <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="birthplace" placeholder="Nhập Nơi sinh"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('birthplace')?.invalid && lylichtuphap.get('birthplace')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('birthplace')?.invalid && lylichtuphap.get('birthplace')?.touched">Nơi sinh không được để trống</span>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quê quán:
+              </label>
+              <input type="text" pInputText formControlName="nativeland" placeholder="Nhập Quê quán"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
           </div>
-      </div>
-          <!-- end -->
 
-          <!-- 12. Họ tên cha -->
-      <div class="col-md-6">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Ngày, tháng, năm sinh:<span class="request"> *</span> </label>
-          <input type="date"
-            class="form-control" formControlName="date" name="" id="" aria-describedby="helpId" placeholder="Nhập Năm sinh">
-            <small class="text-danger" *ngIf="lylichtuphap.get('date')?.invalid && lylichtuphap.get('date')?.touched">
-              Năm sinh không được để trống
-              </small>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Ghi bằng chữ: </label>
-        <input type="text"
-          class="form-control" formControlName="date_text" name="" id="" aria-describedby="helpId" placeholder="Nhập chữ ngày sinh">
-      </div>
-  </div>
-    <!-- end -->
-
-    <div class="col-md-12">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Nơi sinh (3):<span class="request"> *</span> </label>
-        <input type="text"
-          class="form-control" formControlName="birthplace" name="" id="" aria-describedby="helpId" placeholder="Nhập Năm sinh">
-          <small class="text-danger" *ngIf="lylichtuphap.get('birthplace')?.invalid && lylichtuphap.get('birthplace')?.touched">
-            Nơi sinh không được để trống
-            </small>
-      </div>
-  </div>
-
-        <!-- 8. Địa chỉ cư trú tại nước ngoài* -->
-        <div class="col-md-12">
-          <div class="mb-3">
-            <label for="" class="form-label label-title">Quê quán: </label>
-            <input type="text"
-              class="form-control" name="" formControlName="nativeland" id="" aria-describedby="helpId" placeholder="Nhập Địa chỉ cư trú tại nước ngoài">
+          <!-- Section 3 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">3</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                THÔNG TIN CHA
+              </h2>
+            </div>
           </div>
-      </div>
-      <!-- end -->
-         <!-- 12. Họ tên cha -->
-         <div class="col-md-12">
-          <div class="mb-3">
-            <label for="" class="form-label label-title">Họ, chữ đệm, tên Ba:<span class="request"> *</span> </label>
-            <input type="text"
-              class="form-control" formControlName="name_dad" name="" id="" aria-describedby="helpId" placeholder="Nhập Họ tên cha">
-              <small class="text-danger" *ngIf="lylichtuphap.get('name_dad')?.invalid && lylichtuphap.get('name_dad')?.touched">
-                Họ và tên Ba không được để trống
-                </small>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Họ, chữ đệm, tên Ba: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="name_dad" placeholder="Nhập Họ tên cha"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('name_dad')?.invalid && lylichtuphap.get('name_dad')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('name_dad')?.invalid && lylichtuphap.get('name_dad')?.touched">Họ và tên Ba không được để trống</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Ngày sinh của Ba: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="date" pInputText formControlName="date_dad"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('date_dad')?.invalid && lylichtuphap.get('date_dad')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('date_dad')?.invalid && lylichtuphap.get('date_dad')?.touched">Năm sinh của Ba không được để trống</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Dân tộc:
+              </label>
+              <input type="text" pInputText formControlName="nation_dad" placeholder="Nhập dân tộc"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quốc tịch: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="national_dad" placeholder="Nhập Quốc tịch"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('national_dad')?.invalid && lylichtuphap.get('national_dad')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('national_dad')?.invalid && lylichtuphap.get('national_dad')?.touched">Quốc tịch không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Nơi cư trú (2):
+              </label>
+              <input type="text" pInputText formControlName="address_dad" placeholder="Nhập nơi cư trú"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quê quán:
+              </label>
+              <input type="text" pInputText formControlName="nativeland_dad" placeholder="Nhập Quê quán"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
           </div>
-      </div>
-      <!-- 12. Họ tên cha -->
-      <div class="col-md-4">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Năm sinh của Ba: <span class="request"> *</span> </label>
-          <input type="date"
-            class="form-control" formControlName="date_dad" name="" id="" aria-describedby="helpId" placeholder="Nhập Năm sinh">
-            <small class="text-danger" *ngIf="lylichtuphap.get('date_dad')?.invalid && lylichtuphap.get('date_dad')?.touched">
-              Năm sinh của Ba không được để trống
-              </small>
-        </div>
-    </div>
-    <!-- end -->
-      <div class="col-md-4">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">
-            Dân tộc: </label>
-          <input type="text"
-            class="form-control" formControlName="nation_dad" name="" id="" aria-describedby="helpId" placeholder="Nhập dân tộc">
-        </div>
-    </div>
-    <div class="col-md-4">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Quốc tịch: <span class="request"> *</span> </label>
-        <input type="text"
-          class="form-control" formControlName="national_dad" name="" id="" aria-describedby="helpId" placeholder="Nhập Quốc tịch">
-          <small class="text-danger" *ngIf="lylichtuphap.get('national_dad')?.invalid && lylichtuphap.get('national_dad')?.touched">
-          Quốc tịch không được để trống
-          </small>
-      </div>
-  </div>
-      <!-- end -->
-      <div class="col-md-6">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">
-            Nơi cư trú: (2)</label>
-          <input type="text"
-            class="form-control" formControlName="address_dad" name="" id="" aria-describedby="helpId" placeholder="Nhập nơi cư trú">
-        </div>
-    </div>
-    <div class="col-md-6">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Quê quán:</label>
-        <input type="text"
-          class="form-control" formControlName="nativeland_dad" name="" id="" aria-describedby="helpId" placeholder="Nhập Quê quán">
-      </div>
-  </div>
 
-
-       <!-- 12. Họ tên cha -->
-      <div class="col-md-12">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Họ, chữ đệm, tên mẹ:<span class="request"> *</span> </label>
-          <input type="text"
-            class="form-control" formControlName="name_mother" name="" id="" aria-describedby="helpId" placeholder="Nhập Họ tên cha">
-            <small class="text-danger" *ngIf="lylichtuphap.get('name_mother')?.invalid && lylichtuphap.get('name_mother')?.touched">
-              Họ và tên Mẹ không được để trống
-              </small>
-        </div>
-    </div>
-    <!-- 12. Họ tên cha -->
-    <div class="col-md-4">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Năm sinh của Mẹ: <span class="request"> *</span> </label>
-        <input type="date"
-          class="form-control" formControlName="date_mother" name="" id="" aria-describedby="helpId" placeholder="Nhập Năm sinh">
-          <small class="text-danger" *ngIf="lylichtuphap.get('date_mother')?.invalid && lylichtuphap.get('date_mother')?.touched">
-            Năm sinh của Mẹ không được để trống
-            </small>
-      </div>
-  </div>
-  <!-- end -->
-    <div class="col-md-4">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">
-          Dân tộc: </label>
-        <input type="text"
-          class="form-control" formControlName="nation_mother" name="" id="" aria-describedby="helpId" placeholder="Nhập dân tộc">
-      </div>
-  </div>
-  <div class="col-md-4">
-    <div class="mb-3">
-      <label for="" class="form-label label-title">Quốc tịch: <span class="request"> *</span> </label>
-      <input type="text"
-        class="form-control" formControlName="national_mother" name="" id="" aria-describedby="helpId" placeholder="Nhập Quốc tịch">
-        <small class="text-danger" *ngIf="lylichtuphap.get('national_mother')?.invalid && lylichtuphap.get('national_mother')?.touched">
-        Quốc tịch không được để trống
-        </small>
-    </div>
-</div>
-    <!-- end -->
-    <div class="col-md-6">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">
-          Nơi cư trú: (2)</label>
-        <input type="text"
-          class="form-control" formControlName="address_mother" name="" id="" aria-describedby="helpId" placeholder="Nhập nơi cư trú">
-      </div>
-  </div>
-  <div class="col-md-6">
-    <div class="mb-3">
-      <label for="" class="form-label label-title">Quê quán:</label>
-      <input type="text"
-        class="form-control" formControlName="nativeland_mother" name="" id="" aria-describedby="helpId" placeholder="Nhập Quê quán">
-    </div>
-</div>
-
-    <div class="col-md-12">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Đã được đăng ký khai sinh tại(4): </label>
-        <input type="text"
-          class="form-control" formControlName="register" name="" id="" aria-describedby="helpId" placeholder="Nhập đăng ký khai sinh tại">
-      </div>
-    </div>
-    <div class="col-md-6">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Giấy khai sinh số(5): </label>
-        <input type="text"
-          class="form-control" formControlName="numberregister" name="" id="" aria-describedby="helpId" placeholder="Nhập giấy khai sinh số">
-      </div>
-    </div>
-    <div class="col-md-6">
-      <div class="mb-3">
-        <label for="" class="form-label label-title">Cấp ngày: </label>
-        <input type="date"
-          class="form-control" formControlName="register_date" name="" id="" aria-describedby="helpId" placeholder="Nhập giấy khai sinh số">
-      </div>
-    </div>
-            <!-- 6. Họ chiếu -->
-          <div class="col-md-12">
-          <label for="" class="form-label label-title">Tờ khai này được làm tại: </label>
-          <div class="form-check">
-            <input class="form-check-input" type="radio"  formControlName="address_register" value="Úc (Australia)" id="" checked>
-            <label class="form-check-label" for="nam">
-              Úc (Australia)
-            </label>
+          <!-- Section 4 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">4</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                THÔNG TIN MẸ
+              </h2>
+            </div>
           </div>
-          <div class="form-check">
-            <input class="form-check-input" type="radio" formControlName="address_register" value="Mỹ (USA)" id="">
-            <label class="form-check-label" for="nu">
-              Mỹ (USA)
-            </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Họ, chữ đệm, tên Mẹ: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="name_mother" placeholder="Nhập Họ tên mẹ"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('name_mother')?.invalid && lylichtuphap.get('name_mother')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('name_mother')?.invalid && lylichtuphap.get('name_mother')?.touched">Họ và tên Mẹ không được để trống</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Ngày sinh của Mẹ: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="date" pInputText formControlName="date_mother"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('date_mother')?.invalid && lylichtuphap.get('date_mother')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('date_mother')?.invalid && lylichtuphap.get('date_mother')?.touched">Năm sinh của Mẹ không được để trống</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Dân tộc:
+              </label>
+              <input type="text" pInputText formControlName="nation_mother" placeholder="Nhập dân tộc"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quốc tịch: <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" pInputText formControlName="national_mother" placeholder="Nhập Quốc tịch"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('national_mother')?.invalid && lylichtuphap.get('national_mother')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('national_mother')?.invalid && lylichtuphap.get('national_mother')?.touched">Quốc tịch không được để trống</span>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Nơi cư trú (2):
+              </label>
+              <input type="text" pInputText formControlName="address_mother" placeholder="Nhập nơi cư trú"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Quê quán:
+              </label>
+              <input type="text" pInputText formControlName="nativeland_mother" placeholder="Nhập Quê quán"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
           </div>
-      </div>
-      <div class="col-md-6">
-        <div class="mb-3">
-          <label for="" class="form-label label-title">Ngày khai bản khai này</label>
-          <input type="date"
-            class="form-control" formControlName="date_cap_register" name="" id="" aria-describedby="helpId" placeholder="Nhập Năm sinh">
-            <small class="text-danger" *ngIf="lylichtuphap.get('date_cap_register')?.invalid && lylichtuphap.get('date_cap_register')?.touched">
-              Năm sinh không được để trống
-              </small>
-        </div>
-    </div>
 
-
-
-    <div class="col-md-12">
-      <div class="mb-3">
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" formControlName="check" type="checkbox" id="">
-          <label class="form-check-label" for="">Tôi xin cam đoan những thông tin trên là đúng sự thật.</label>
+          <!-- Section 5 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">5</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                THÔNG TIN ĐĂNG KÝ KHÁC
+              </h2>
+            </div>
           </div>
-      </div>
-  </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Đã được đăng ký khai sinh tại (4):
+              </label>
+              <input type="text" pInputText formControlName="register" placeholder="Nhập nơi đăng ký khai sinh"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Giấy khai sinh số (5):
+              </label>
+              <input type="text" pInputText formControlName="numberregister" placeholder="Nhập giấy khai sinh số"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Cấp ngày:
+              </label>
+              <input type="date" pInputText formControlName="register_date"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-12 mt-4">
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tờ khai này được làm tại: </label>
+              <div class="flex flex-wrap gap-6">
+                <div class="flex items-center gap-2">
+                  <p-radioButton formControlName="address_register" value="Úc (Australia)" inputId="loc_uc"></p-radioButton>
+                  <label for="loc_uc" class="text-sm text-gray-700 cursor-pointer">Úc (Australia)</label>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p-radioButton formControlName="address_register" value="Mỹ (USA)" inputId="loc_my"></p-radioButton>
+                  <label for="loc_my" class="text-sm text-gray-700 cursor-pointer">Mỹ (USA)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2 mt-4">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Ngày khai bản khai này: <span class="text-red-600 font-bold">*</span></label>
+              <input type="date" pInputText formControlName="date_cap_register"
+                [ngClass]="{'border-red-500 bg-red-50': lylichtuphap.get('date_cap_register')?.invalid && lylichtuphap.get('date_cap_register')?.touched}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="lylichtuphap.get('date_cap_register')?.invalid && lylichtuphap.get('date_cap_register')?.touched">Ngày khai không được để trống</span>
+            </div>
+          </div>
+
+          <!-- Section 6: Cam đoan -->
+          <div class="bg-teal-50/50 p-6 rounded-lg border border-teal-100 mb-8">
+            <div class="flex items-start gap-3">
+              <p-checkbox formControlName="check" [binary]="true" inputId="cam_doan"></p-checkbox>
+              <label for="cam_doan" class="text-sm font-medium text-teal-800 cursor-pointer leading-tight pt-1">
+                Tôi xin cam đoan những thông tin trên là đúng sự thật.
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4 mt-8 pt-6 border-t border-gray-200">
+            <button type="submit" [disabled]="lylichtuphap.invalid"
+              [ngClass]="{'opacity-50 cursor-not-allowed': lylichtuphap.invalid}"
+              class="inline-flex items-center justify-center px-8 py-3 text-[15px] font-semibold text-white bg-teal-600 rounded-lg shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all">
+              <i class="pi pi-check-circle mr-2"></i>Hoàn Thành
+            </button>
+          </div>
+
+          <!-- Notes -->
+          <div class="mt-12 p-6 bg-gray-100 rounded-lg border border-gray-200 text-sm text-gray-600 space-y-2">
+            <h4 class="font-bold text-gray-800 mb-3">Chú thích:</h4>
+            <p><strong>(1)</strong> Ghi thông tin về giấy tờ tùy thân của người đi đăng ký, ghi rõ số, cơ quan cấp, ngày cấp hộ chiếu, chứng minh nhân dân hoặc giấy tờ hợp lệ thay thế. <br>
+              <span class="italic text-gray-500">Ví dụ: Hộ chiếu Việt Nam số …….. do Cục Quản lý Xuất nhập cảnh cấp ngày…….</span>
+            </p>
+            <p><strong>(2)</strong> Ghi rõ địa chỉ cư trú tại nước ngoài.</p>
+            <p><strong>(3)</strong> Trường hợp sinh tại cơ sở y tế thì ghi rõ tên cơ sở y tế và địa danh hành chính. <br>
+              <span class="italic text-gray-500">Ví dụ: X Hospital, Melbourne, Victoria, Australia</span> <br>
+              Trường hợp sinh ra ngoài cơ sở y tế thì ghi địa danh thành phố và bang của Australia, nơi sinh ra. <br>
+              <span class="italic text-gray-500">Ví dụ: Mebourne, Victoria, Australia.</span>
+            </p>
+            <p><strong>(4)</strong> Ghi rõ tên cơ quan, tên quốc gia nước ngoài đã đăng ký sự kiện hộ tịch.</p>
+            <p><strong>(5)</strong> Ghi số, ngày, tháng, năm cơ quan nước ngoài cấp Giấy khai sinh.</p>
+          </div>
 
         </div>
-
-        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
     </form>
-      </div>
-      <br>
-      <br>
-      <br>
-      <label class="form-check-label">
-        Chú thích:
-        <br>
-(1) Ghi thông tin về giấy tờ tùy thân của người đi đăng ký, ghi rõ số, cơ quan cấp, ngày cấp hộ chiếu, chứng minh nhân dân  hoặc giấy tờ hợp lệ thay thế
-<br>
-Ví dụ: Hộ chiếu Việt Nam số …….. do Cục Quản lý Xuất nhập cảnh cấp ngày…….
-<br>
-(2)  Ghi rõ địa chỉ cư trú tại nước ngoài.
-<br>
-(3) Trường hợp sinh tại cơ sở y tế thì ghi rõ tên cơ sở y tế và địa danh hành chính (Ví dụ: X Hospital, Melbourne, Victoria, Australia)
-<br>
-Trường hợp sinh ra ngoài cơ sở y tế thì ghi địa danh thành phố và bang của Australia, nơi sinh ra (ví dụ, Mebourne, Victoria, Australia).
-<br>
-(4) Ghi rõ tên cơ quan, tên quốc gia nước ngoài đã đăng ký sự kiện hộ tịch.
-<br>
-(5) Ghi số, ngày, tháng, năm cơ quan nước ngoài cấp Giấy khai sinh.
-      </label>
-    </div>
-
-
   </div>
-
-
 </section>

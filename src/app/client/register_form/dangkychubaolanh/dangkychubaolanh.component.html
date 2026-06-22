@@ -1,404 +1,274 @@
-<section class="form lylichtuphap">
-  <div class="container">
-      <form [formGroup]="hochieu" (ngSubmit)="submit()">
-        <div class="form_80" style="box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;">
-          <!-- title -->
-          <div class="mat-card" style="border: 2px solid #1A8B83;">
-              <div class="HeaderCenter">
-                <span class="d-flex align-items-center flex-column" >
-                  <b class="header-title">{{'FORM_CHUBAOLANH.TITLE' | translate}}</b>
-                  <b class="sub-title"><i>{{'FORM_CHUBAOLANH.DES' | translate}}</i></b>
-                </span>
-              </div>
-          </div>
-
-           <!-- content -->
-           <div class="mat-card">
-            <div class="header-child header-a position-relative">
-              <div class="stt"><span>1</span></div>
-              <div class="content-header">
-                <h2 class="header-title-child d-flex flex-column">THÔNG TIN DOANH NGHIỆP
-                  <b class="sub-title-child"><i>UNION INFORMATION</i></b>
-                </h2>
-              </div>
+<section class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <form [formGroup]="hochieu" (ngSubmit)="submit()">
+      <div class="bg-white rounded-xl shadow-sm">
+        <!-- Title Header -->
+        <div class="relative bg-gradient-to-br from-teal-600 via-teal-700 to-teal-800 rounded-t-xl">
+          <div class="px-6 py-8 sm:px-10 sm:py-10">
+            <div class="mx-auto max-w-3xl text-center">
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight uppercase">
+                {{ 'FORM_CHUBAOLANH.TITLE' | translate }}
+              </h1>
+              <p class="mt-2 text-xs sm:text-sm text-teal-50/90 font-normal italic">
+                {{ 'FORM_CHUBAOLANH.DES' | translate }}
+              </p>
             </div>
-            <div class="row" style="padding-top: 15px;">
-              <div class="col-md-6">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    1. {{"FORM_CHUBAOLANH.1" | translate}} <span class="request"> *</span>
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Business'"
-                    pInputText
-                    [placeholder]="placeholder"
-                    [ngClass]="{'valid': hochieu.get('Business').invalid && (hochieu.get('Business').dirty || hochieu.get('Business').touched)}"
-                  />
-
-                    <span class="error-message" *ngIf="getErrorMessage('Business') != ''">
-                      {{ getErrorMessage('Business') }}
-                    </span>
-
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    2. {{"FORM_CHUBAOLANH.2" | translate}} <span class="request"> *</span>
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Location'"
-                    #autocomplete
-                    pInputText
-                    [placeholder]="placeholder"
-                    [ngClass]="{'valid': hochieu.get('Location').invalid && (hochieu.get('Location').dirty || hochieu.get('Location').touched)}"
-                  />
-
-                    <span class="error-message" *ngIf="getErrorMessage('Location') != ''">
-                      {{ getErrorMessage('Location') }}
-                    </span>
-
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    3. {{"FORM_CHUBAOLANH.3" | translate}} <span class="request"> *</span>
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Contact'"
-                    pInputText
-                    [placeholder]="placeholder"
-                    [ngClass]="{'valid': hochieu.get('Contact').invalid && (hochieu.get('Contact').dirty || hochieu.get('Contact').touched)}"
-                  />
-
-                    <span class="error-message" *ngIf="getErrorMessage('Contact') != ''">
-                      {{ getErrorMessage('Contact') }}
-                    </span>
-
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    4.1 {{"FORM_CHUBAOLANH.4.1" | translate}} <span class="request"> *</span>
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Email'"
-                    pInputText
-                    [placeholder]="placeholder"
-                    [ngClass]="{'valid': hochieu.get('Email').invalid && (hochieu.get('Email').dirty || hochieu.get('Email').touched)}"
-                  />
-
-                    <span class="error-message" *ngIf="getErrorMessage('Email') != ''">
-                      {{ getErrorMessage('Email') }}
-                    </span>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    4.2 {{"FORM_CHUBAOLANH.4.2" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Website'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    5. {{"FORM_CHUBAOLANH.5" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Reprensentative'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    6. {{"FORM_CHUBAOLANH.6" | translate}}
-                  </label>
-                  <p-calendar placeholder="dd/mm/yyyy"
-                  [dateFormat]="'dd/mm/yy'"
-                  (onSelect)="onDateChange($event, 'Date' , null)"
-                  (onInput)="onInputChange($event, 'Date', null)"
-                  formControlName="Date"
-                  >
-                    <ng-template pTemplate="Date" let-date>
-                        <span>
-                            {{ date.day }}
-                        </span>
-                    </ng-template>
-                </p-calendar>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    7. {{"FORM_CHUBAOLANH.7" | translate}}
-                    <span class="sub-title">
-                      {{"FORM_CHUBAOLANH.7.1" | translate}}
-                    </span>
-                  </label>
-                  <input type="text"
-                    [formControlName]="'Type'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    8. {{"FORM_CHUBAOLANH.8" | translate}}
-                  </label>
-                  <textarea
-                      rows="3"
-                      cols="30"
-                      style="resize: none;"
-                      pInputTextarea
-                      [placeholder]="placeholder"
-                      [formControlName]="'Have'">
-                  </textarea>
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    9. {{"FORM_CHUBAOLANH.9" | translate}}
-                  </label>
-                  <textarea
-                      rows="3"
-                      cols="30"
-                      style="resize: none;"
-                      pInputTextarea
-                      [placeholder]="placeholder"
-                      [formControlName]="'obligations'">
-                  </textarea>
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    10. {{"FORM_CHUBAOLANH.10" | translate}}
-                  </label>
-                  <textarea
-                      rows="3"
-                      cols="30"
-                      style="resize: none;"
-                      pInputTextarea
-                      [placeholder]="placeholder"
-                      [formControlName]="'Currently'">
-                  </textarea>
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11. {{"FORM_CHUBAOLANH.11" | translate}}
-                  </label>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.1. {{"FORM_CHUBAOLANH.11.1" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'fulltime'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.2. {{"FORM_CHUBAOLANH.11.2" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'parttime'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.3. {{"FORM_CHUBAOLANH.11.3" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'casual'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    {{"FORM_CHUBAOLANH.12" | translate}}
-                  </label>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.4. {{"FORM_CHUBAOLANH.11.4" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'pr'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.5. {{"FORM_CHUBAOLANH.11.5" | translate}}
-                  </label>
-                  <input type="text"
-                    [formControlName]="'ac'"
-                    pInputText
-                    [placeholder]="placeholder"
-                  />
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.6. {{"FORM_CHUBAOLANH.11.6" | translate}}
-                  </label>
-                  <textarea
-                  rows="3"
-                  cols="30"
-                  style="resize: none;"
-                  pInputTextarea
-                  [placeholder]="placeholder"
-                  [formControlName]="'annual'">
-              </textarea>
-                </div>
-              </div>
-
-              <div class="col-md-12">
-                <div class="d-flex flex-column pb-3">
-                  <label class="d-block font-weight-bold mb-2 title-input">
-                    11.7. {{"FORM_CHUBAOLANH.11.7" | translate}}
-                  </label>
-                  <textarea
-                  rows="3"
-                  cols="30"
-                  style="resize: none;"
-                  pInputTextarea
-                  [placeholder]="placeholder"
-                  [formControlName]="'company'">
-              </textarea>
-                </div>
-              </div>
           </div>
+        </div>
 
-          <div class="header-child header-a position-relative" style="margin-top: 10px;">
-            <div class="stt"><span>2</span></div>
-            <div class="content-header">
-              <h2 class="header-title-child d-flex flex-column">HỒ SƠ ĐÍNH KÈM ( KHÔNG BẮT BUỘC )
-                <b class="sub-title-child"><i> UPLOAD FILE</i></b>
+        <!-- Content Body -->
+        <div class="p-6 md:p-8">
+          <!-- Section 1 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">1</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                THÔNG TIN DOANH NGHIỆP
+                <span class="block text-sm italic font-normal mt-1">UNION INFORMATION</span>
               </h2>
             </div>
           </div>
 
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                1. {{ "FORM_CHUBAOLANH.1" | translate }} <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" [formControlName]="'Business'" pInputText [placeholder]="placeholder"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('Business')?.invalid && (hochieu.get('Business')?.dirty || hochieu.get('Business')?.touched)}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="getErrorMessage('Business') != ''">{{ getErrorMessage('Business') }}</span>
+            </div>
 
-          <div class="row" style="padding-top: 15px;">
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                2. {{ "FORM_CHUBAOLANH.2" | translate }} <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" [formControlName]="'Location'" pInputText [placeholder]="placeholder"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('Location')?.invalid && (hochieu.get('Location')?.dirty || hochieu.get('Location')?.touched)}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="getErrorMessage('Location') != ''">{{ getErrorMessage('Location') }}</span>
+            </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3">
-                <label class="d-block font-weight-bold mb-2 title-input">
-                  HỒ SƠ BAO GỒM CÁC GIẤY TỜ ĐÍNH KÈM SAU:
-                </label>
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                3. {{ "FORM_CHUBAOLANH.3" | translate }} <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" [formControlName]="'Contact'" pInputText [placeholder]="placeholder"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('Contact')?.invalid && (hochieu.get('Contact')?.dirty || hochieu.get('Contact')?.touched)}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="getErrorMessage('Contact') != ''">{{ getErrorMessage('Contact') }}</span>
+            </div>
 
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                4.1 {{ "FORM_CHUBAOLANH.4.1" | translate }} <span class="text-red-600 font-bold">*</span>
+              </label>
+              <input type="text" [formControlName]="'Email'" pInputText [placeholder]="placeholder"
+                [ngClass]="{'border-red-500 bg-red-50': hochieu.get('Email')?.invalid && (hochieu.get('Email')?.dirty || hochieu.get('Email')?.touched)}"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+              <span class="text-red-600 text-sm mt-1" *ngIf="getErrorMessage('Email') != ''">{{ getErrorMessage('Email') }}</span>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                4.2 {{ "FORM_CHUBAOLANH.4.2" | translate }}
+              </label>
+              <input type="text" [formControlName]="'Website'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                5. {{ "FORM_CHUBAOLANH.5" | translate }}
+              </label>
+              <input type="text" [formControlName]="'Reprensentative'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                6. {{ "FORM_CHUBAOLANH.6" | translate }}
+              </label>
+              <p-calendar placeholder="dd/mm/yyyy" [dateFormat]="'dd/mm/yy'" formControlName="Date" styleClass="w-full"
+                inputStyleClass="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all">
+              </p-calendar>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                7. {{ "FORM_CHUBAOLANH.7" | translate }}
+                <span class="block text-xs font-normal text-gray-500 italic mt-1">{{ "FORM_CHUBAOLANH.7.1" | translate }}</span>
+              </label>
+              <input type="text" [formControlName]="'Type'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                8. {{ "FORM_CHUBAOLANH.8" | translate }}
+              </label>
+              <textarea rows="3" pInputTextarea [placeholder]="placeholder" [formControlName]="'Have'"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all resize-none"></textarea>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                9. {{ "FORM_CHUBAOLANH.9" | translate }}
+              </label>
+              <textarea rows="3" pInputTextarea [placeholder]="placeholder" [formControlName]="'obligations'"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all resize-none"></textarea>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                10. {{ "FORM_CHUBAOLANH.10" | translate }}
+              </label>
+              <textarea rows="3" pInputTextarea [placeholder]="placeholder" [formControlName]="'Currently'"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all resize-none"></textarea>
+            </div>
+
+            <div class="md:col-span-12">
+              <label class="block text-base font-semibold text-gray-800 border-b border-gray-200 pb-2 mt-4 mb-2">
+                11. {{ "FORM_CHUBAOLANH.11" | translate }}
+              </label>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.1. {{ "FORM_CHUBAOLANH.11.1" | translate }}
+              </label>
+              <input type="text" [formControlName]="'fulltime'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.2. {{ "FORM_CHUBAOLANH.11.2" | translate }}
+              </label>
+              <input type="text" [formControlName]="'parttime'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.3. {{ "FORM_CHUBAOLANH.11.3" | translate }}
+              </label>
+              <input type="text" [formControlName]="'casual'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.4. {{ "FORM_CHUBAOLANH.11.4" | translate }}
+              </label>
+              <input type="text" [formControlName]="'pr'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.5. {{ "FORM_CHUBAOLANH.11.5" | translate }}
+              </label>
+              <input type="text" [formControlName]="'ac'" pInputText [placeholder]="placeholder"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all" />
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.6. {{ "FORM_CHUBAOLANH.11.6" | translate }}
+              </label>
+              <textarea rows="3" pInputTextarea [placeholder]="placeholder" [formControlName]="'annual'"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all resize-none"></textarea>
+            </div>
+
+            <div class="md:col-span-12 flex flex-col gap-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                11.7. {{ "FORM_CHUBAOLANH.11.7" | translate }}
+              </label>
+              <textarea rows="3" pInputTextarea [placeholder]="placeholder" [formControlName]="'company'"
+                class="w-full px-3 py-2 text-sm text-gray-900 border border-gray-300 rounded-md focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-all resize-none"></textarea>
+            </div>
+
+            <div class="md:col-span-12">
+              <label class="block text-base font-semibold text-gray-800 border-t border-gray-200 pt-4 mt-2">
+                {{ "FORM_CHUBAOLANH.12" | translate }}
+              </label>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="relative flex items-center mb-6 border-b-2 border-teal-600 pb-3 mt-10">
+            <div class="flex-shrink-0 w-10 h-10 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-lg">2</div>
+            <div class="ml-4">
+              <h2 class="text-xl md:text-2xl font-semibold text-teal-700 uppercase">
+                HỒ SƠ ĐÍNH KÈM ( KHÔNG BẮT BUỘC )
+                <span class="block text-sm italic font-normal mt-1">UPLOAD FILE</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+            <div class="md:col-span-6 flex flex-col gap-2">
+              <label class="block text-sm font-semibold text-gray-800 mb-2">HỒ SƠ BAO GỒM CÁC GIẤY TỜ ĐÍNH KÈM SAU:</label>
+              <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
                 <p>1. Australian Business Number (ABN) Registration Certificate</p>
                 <p>2. Business Names Extract (Trading Name/s)</p>
-                <p>3. Financial Report, including:
-                   <ul>
-                     <li>Profit & Loss Statement - last 2 FY</li>
-                     <li>Balance Sheet - last 2 FY</li>
-                     <li>02 x lastest Business Activity Statement (BAS)</li>
-                   </ul>
-
+                <div>
+                  <p>3. Financial Report, including:</p>
+                  <ul class="list-disc pl-6 mt-1 space-y-1">
+                    <li>Profit & Loss Statement - last 2 FY</li>
+                    <li>Balance Sheet - last 2 FY</li>
+                    <li>02 x latest Business Activity Statement (BAS)</li>
+                  </ul>
+                </div>
                 <p>4. Previous and Current Lease Agreement</p>
                 <p>5. Professional Indemnity Insurance</p>
                 <p>6. Worker's Compensation Insurance</p>
                 <p>7. Advertisements/Promotional information (Facebook page; Website...)</p>
-
-                <p style="color: blue;"><b>Ghi chú:</b> Thông tin, và giấy tờ nào chưa có hãy để trống. Hãy hỏi kế toán của quí khách những giấy tờ này nếu công ty quí vị có kế toán</p>
-
+              </div>
+              <div class="mt-4 p-3 bg-blue-50 border border-blue-100 rounded-md">
+                <p class="text-sm text-blue-800">
+                  <span class="font-bold">Ghi chú:</span> Thông tin và giấy tờ nào chưa có hãy để trống. Hãy hỏi kế toán của quý khách những giấy tờ này nếu công ty quý vị có kế toán.
+                </p>
               </div>
             </div>
 
-            <div class="col-md-6">
-              <div class="d-flex flex-column pb-3">
-                <label class="d-block font-weight-bold mb-2 title-input">
-                  Nơi upload File (lưu ý tối đa 5mb)
-                </label>
-
-                <p-toast />
-                <p-fileUpload
-                    name="demo[]"
-                    (onUpload)="onUpload($event)"
-                    [multiple]="true"
-                    maxFileSize="10000000"
-                    [auto]="false"
-                    [customUpload]="true"
-                    (onSelect)="onSelect($event)">
-                    <ng-template pTemplate="content">
-                        <ul *ngIf="uploadedFiles.length">
-                            <li *ngFor="let file of uploadedFiles">
-                                {{ file.name }} - {{ file.size }} bytes
-                            </li>
-                        </ul>
-                    </ng-template>
-                </p-fileUpload>
-
-                <label for="" class="form-label label-title">Hoặc bạn có thể gửi đến Trợ giúp pháp lý việt nam với địa chỉ Email : hotro@trogiupphaply.com.au</label>
-              </div>
+            <div class="md:col-span-6 flex flex-col gap-3">
+              <label class="block text-sm font-semibold text-gray-800">
+                Nơi upload File <span class="text-xs text-gray-500 font-normal">(lưu ý tối đa 5mb)</span>
+              </label>
+              
+              <p-fileUpload name="demo[]" [multiple]="true" [auto]="false" [customUpload]="true" [maxFileSize]="5000000"
+                (onSelect)="onSelect($event)" (onUpload)="onUpload($event)" chooseLabel="Chọn File" uploadLabel="Tải lên" cancelLabel="Hủy" styleClass="w-full">
+                <ng-template pTemplate="content">
+                  <div *ngIf="uploadedFiles.length" class="mt-3 space-y-2">
+                    <div *ngFor="let file of uploadedFiles" class="flex items-center justify-between bg-gray-100 text-gray-800 text-sm px-3 py-2 rounded-lg">
+                      <span class="truncate flex-1">📄 {{ file.name }}</span>
+                      <span class="text-gray-500 text-xs ml-2">{{ (file.size / 1024 / 1024).toFixed(2) }} MB</span>
+                    </div>
+                  </div>
+                </ng-template>
+              </p-fileUpload>
+              
+              <p class="text-sm text-gray-600 mt-2">Hoặc bạn có thể gửi đến Trợ giúp pháp lý việt nam với địa chỉ Email: <a href="mailto:hotro@trogiupphaply.com.au" class="text-teal-600 font-medium underline">hotro@trogiupphaply.com.au</a></p>
             </div>
           </div>
+
           <p-toast position="bottom-right" key="br" [breakpoints]="{ '920px': { left: '50%', right: 'auto', transform: 'translateX(-50%)', bottom: '20px', width: 'calc(100% - 32px)', maxWidth: '360px' } }" />
-          <button
-              pButton
-              pRipple
-              label="Hoàn Thành"
-              type="submit"
-              class="p-button-success submit_button"
-              >
-          </button>
+
+          <div class="flex flex-wrap justify-center gap-4 mt-8 pt-6 border-t border-gray-200">
+            <button type="submit"
+              class="inline-flex items-center justify-center px-8 py-3 text-[15px] font-semibold text-white bg-teal-600 rounded-lg shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all">
+              <i class="pi pi-check-circle mr-2"></i>Hoàn Thành
+            </button>
+            <button type="button" (click)="resetForm()"
+              class="inline-flex items-center justify-center px-8 py-3 text-[15px] font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-all">
+              <i class="pi pi-refresh mr-2"></i>Làm lại
+            </button>
+          </div>
         </div>
-        </div>
-      </form>
+      </div>
+    </form>
   </div>
 </section>
